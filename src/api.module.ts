@@ -1,9 +1,21 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+
+//Local Import
 import { DatabaseModule } from './database/database.module';
-import { ConfigModule } from './config/config/config.module';
+import { ControlModule } from './config/control.module';
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
+import { ApiKeyGuard } from './auth/guards/api-key/api-key.guard';
 
 @Module({
-  imports: [DatabaseModule, ConfigModule],
+  imports: [
+    ConfigModule.forRoot({
+      envFilePath: '.env',
+      isGlobal: true
+    }),
+    DatabaseModule,
+    ControlModule,
+    AuthModule],
   controllers: [],
   providers: [],
 })

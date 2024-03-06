@@ -1,11 +1,11 @@
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
-export default class ControlEncrypts {
+export class ControlEncrypts {
     @PrimaryGeneratedColumn()
     encrypt_id: number;
-    @Column({ type: 'varchar' })
-    encrypt_key: string;
-    @Column({ type: 'varchar' })
-    encrypt_iv: string
+    @Column({ type: 'blob' })
+    encrypt_key: Buffer;
+    @Column({ type: 'blob' })
+    encrypt_iv: Buffer
 }
