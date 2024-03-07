@@ -17,7 +17,7 @@ dotenv.config()
                 password: process.env['DATABASE_PASSWORD'],
                 port: parseInt(process.env['DATABASE_PORT']),
                 database: process.env['DATABASE_NAME'],
-                entities: [Config, ControlEncrypts]
+                entities: ['src/**/*.entity.ts']
             })
         })
     ],
