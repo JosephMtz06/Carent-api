@@ -1,3 +1,15 @@
+export interface ICreateContactUsers {
+    primary_mail: string,
+    secondary_mail?: string,
+    primary_phone: string,
+    secondary_phone?: string
+}
+
+export interface ICreateIdentityUsers {
+    identity_type_id: number,
+    identity_number: string
+}
+
 export interface ICreateUsers {
     user_code: string,
     password: string,
@@ -13,18 +25,7 @@ export interface ICreateUsers {
     admission_date?: Date,
     departure_date?: Date,
     login_date?: Date,
-    status_id: number
-}
-
-export interface ICreateContactUsers {
-    user_id: number,
-    primary_mail: string,
-    secondary_mail?: string,
-    primary_phone: string,
-    secondary_phone?: string
-}
-
-export interface ICreateIdentityUsers extends Pick<ICreateContactUsers, 'user_id'> {
-    identity_type_id: number,
-    identity_number: string
+    status_id: number,
+    contact: ICreateContactUsers,
+    identity: ICreateIdentityUsers
 }

@@ -3,6 +3,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import * as dotenv from 'dotenv'
 import { Config } from 'src/config/entities/config.entity';
 import { ControlEncrypts } from 'src/config/entities/encrypt.entity';
+import { ControlNivelsPosition } from 'src/config/entities/nivel-position.entity';
+import { ControlStatus } from 'src/config/entities/status.entity';
+import { UsersHierarchyDepartments } from 'src/users/entities/database/hierarchies/departments-hierarchy.entity';
+import { UsersHierarchyPositions, UsersPositionType } from 'src/users/entities/database/hierarchies/position-hierarchy.entity';
+import { UsersAddressMunicipalities, UsersAddressParishes, UsersAddressStates } from 'src/users/entities/database/info-users/address.entity';
+import { UsersIdentity, UsersIdentityType } from 'src/users/entities/database/info-users/identity.entity';
+import { Users, UsersContact } from 'src/users/entities/database/users.entity';
 
 dotenv.config()
 
@@ -17,7 +24,22 @@ dotenv.config()
                 password: process.env['DATABASE_PASSWORD'],
                 port: parseInt(process.env['DATABASE_PORT']),
                 database: process.env['DATABASE_NAME'],
-                entities: ['src/**/*.entity.ts']
+                entities: [
+                    Config,
+                    ControlEncrypts,
+                    ControlStatus,
+                    ControlNivelsPosition,
+                    Users,
+                    UsersPositionType,
+                    UsersIdentityType,
+                    UsersHierarchyDepartments,
+                    UsersHierarchyPositions,
+                    UsersAddressMunicipalities,
+                    UsersAddressParishes,
+                    UsersAddressStates,
+                    UsersIdentity,
+                    UsersContact
+                ]
             })
         })
     ],

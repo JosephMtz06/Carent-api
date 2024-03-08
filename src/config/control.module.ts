@@ -18,11 +18,11 @@ import { NivelsPositionService } from './services/nivels-position/nivels-positio
         ControlEncrypts,
         Config,
         ControlStatus,
-        ControlNivelsPosition
+        ControlNivelsPosition,
     ])],
     providers: [EncryptService, ConfigService, StatusService, NivelsPositionService],
     controllers: [EncryptController, ConfigController],
-    exports: [StatusService, NivelsPositionService]
+    exports: [StatusService, NivelsPositionService, EncryptService]
 })
 export class ControlModule { }
 

@@ -33,5 +33,6 @@ export class UsersHierarchyPositions {
     @JoinColumn({ name: 'status_id' })
     status: ControlStatus
     //Users Relation
+    @OneToMany(() => Users, (user) => user.hierarchy_positions)
     users: Users[]
 }

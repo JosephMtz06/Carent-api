@@ -1,4 +1,40 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Messages } from 'src/common/messages';
+import HttpResponse from 'src/interfaces/http.interface';
+import IServices from 'src/interfaces/services.interface';
+import { UsersAddressParishes } from 'src/users/entities/database/info-users/address.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
-export class AddressService {}
+export class AddressService implements IServices<UsersAddressParishes, undefined, undefined> {
+    table: string = 'Users Address';
+
+    constructor(@InjectRepository(UsersAddressParishes) private addressRepo: Repository<UsersAddressParishes>) { }
+
+    findAll(): Promise<HttpResponse<UsersAddressParishes[]>> {
+        return new Promise<HttpResponse<UsersAddressParishes[]>>(async (resolve, reject) => {
+            try {
+                const adresses = await this.addressRepo.find({ relations: ['address_municipalities'] })
+                resolve({ body: adresses, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    findOne(columnId: number): Promise<HttpResponse<UsersAddressParishes>> {
+        return new Promise<HttpResponse<UsersAddressParishes>>(async (resolve, reject) => {
+            try {
+                const address = await this.addressRepo.findOne({
+                    where: { 'parish_id': columnId },
+                    relations: ['address_municipalities']
+                })
+                if (!address) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
+                resolve({ body: address, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+}

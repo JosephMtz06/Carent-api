@@ -17,8 +17,8 @@ export class EncryptService {
      * Metodo que retorna el ultimo valor del Key e Iv de encrypts
      * @returns Retorna un objeto con la información del response de tipo {body: HttpBody, message: string}
      */
-    showLast(): Promise<HttpResponse> {
-        return new Promise<HttpResponse>(async (resolve, reject) => {
+    showLast(): Promise<HttpResponse<ControlEncrypts>> {
+        return new Promise<HttpResponse<ControlEncrypts>>(async (resolve, reject) => {
             try {
                 const encrypts = await this.encryptRepo.find({
                     order: {
@@ -38,8 +38,8 @@ export class EncryptService {
      * Metodo que inserta un nuevo valor a los Key e Iv
      * @returns Retorna un objeto de confirmacion de tipo {message: string}
      */
-    insertEncryptInfo(): Promise<HttpResponse> {
-        return new Promise<HttpResponse>(async (resolve, reject) => {
+    insertEncryptInfo(): Promise<HttpResponse<ControlEncrypts>> {
+        return new Promise<HttpResponse<ControlEncrypts>>(async (resolve, reject) => {
             try {
                 const paramsNewEncrypt: ICreateEncrypt = {
                     encrypt_key: randomBytes(32),

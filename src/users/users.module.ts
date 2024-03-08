@@ -5,14 +5,14 @@ import { Users, UsersContact } from './entities/database/users.entity';
 import { UsersIdentity, UsersIdentityType } from './entities/database/info-users/identity.entity';
 import { UsersAddressMunicipalities, UsersAddressParishes, UsersAddressStates } from './entities/database/info-users/address.entity';
 import { UsersHierarchyDepartments } from './entities/database/hierarchies/departments-hierarchy.entity';
-import { UsersHierarchyPositions } from './entities/database/hierarchies/position-hierarchy.entity';
+import { UsersHierarchyPositions, UsersPositionType } from './entities/database/hierarchies/position-hierarchy.entity';
 import { ControlModule } from 'src/config/control.module';
 import { UsersService } from './services/users.service';
-import { StatusService } from 'src/config/services/status/status.service';
-import { NivelsPositionService } from 'src/config/services/nivels-position/nivels-position.service';
 import { DepartmentsService } from './services/departments/departments.service';
 import { PositionsService } from './services/positions/positions.service';
 import { AddressService } from './services/address/address.service';
+import { PositionsTypeService } from './services/positions-type/positions-type.service';
+import { UsersController } from './controllers/users.controller';
 
 @Module({
     imports: [
@@ -21,6 +21,7 @@ import { AddressService } from './services/address/address.service';
             UsersContact,
             UsersIdentity,
             UsersIdentityType,
+            UsersPositionType,
             UsersAddressStates,
             UsersAddressMunicipalities,
             UsersAddressParishes,
@@ -28,9 +29,8 @@ import { AddressService } from './services/address/address.service';
             UsersHierarchyPositions,
         ]),
         ControlModule,
-        StatusService,
-        NivelsPositionService
     ],
-    providers: [UsersService, DepartmentsService, PositionsService, AddressService]
+    providers: [UsersService, DepartmentsService, PositionsService, AddressService, PositionsTypeService],
+    controllers: [UsersController]
 })
 export class UsersModule { }

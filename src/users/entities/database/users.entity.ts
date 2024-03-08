@@ -1,6 +1,6 @@
 import { Exclude } from "class-transformer";
 import { IsNotEmpty, IsString } from "class-validator";
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, Unique } from "typeorm";
 
 //Local imports
 import { ControlStatus } from "../../../config/entities/status.entity";
@@ -10,6 +10,7 @@ import { UsersAddressParishes } from "./info-users/address.entity";
 import { UsersIdentity } from "./info-users/identity.entity";
 
 @Entity()
+@Unique('unique_fields', ['user_code'])
 export class Users {
     @PrimaryGeneratedColumn()
     user_id: number;
@@ -18,7 +19,7 @@ export class Users {
     @Exclude()
     @Column({ type: 'blob' })
     password: Buffer;
-    @Column({ type: 'date', default: new Date(Date.now()) })
+    @Column({ type: 'date', default: () => 'ADDDATE(CURRENT_DATE, INTERVAL 90 DAY)' })
     time_change_password: Date;
     @Column({ type: 'varchar', length: 20 })
     first_name: string;
@@ -42,11 +43,11 @@ export class Users {
     @ManyToOne(() => UsersAddressParishes, (parish) => parish.users)
     @JoinColumn({ name: 'parish_id' })
     address_parishes: UsersAddressParishes
-    @Column({ type: 'date', default: new Date(Date.now()) })
+    @Column({ type: 'date', default: () => 'CURRENT_DATE' })
     admission_date: Date;
     @Column({ type: 'date', nullable: true })
     departure_date: Date;
-    @Column({ type: 'date', default: new Date(Date.now()) })
+    @Column({ type: 'date', default: () => 'CURRENT_DATE' })
     login_date: Date;
     @Column({ type: 'tinyint', default: 0 })
     is_admin: number;

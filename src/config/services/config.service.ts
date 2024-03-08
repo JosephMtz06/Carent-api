@@ -17,8 +17,8 @@ export class ConfigService {
      * Devuelve la información de configuracion de la pagina
      * @returns Retorna una promesa con la respuesta en formato {body: IShowConfigTable[], message:string}
      */
-    showAll(): Promise<HttpResponse> {
-        return new Promise<HttpResponse>(async (resolve, reject) => {
+    showAll(): Promise<HttpResponse<IShowConfigTable[]>> {
+        return new Promise<HttpResponse<IShowConfigTable[]>>(async (resolve, reject) => {
             try {
                 const dataConfig = await this.configRepo.find()
                 const configShowData: IShowConfigTable[] = []
@@ -41,8 +41,8 @@ export class ConfigService {
      * @param payload Informacion a cambiar en tipado UpdateConfig
      * @returns Retorna una promesa con la respuesta en formato {message:string} 
      */
-    updateConfig(configId: number, payload: UpdateConfig): Promise<HttpResponse> {
-        return new Promise<HttpResponse>(async (resolve, reject) => {
+    updateConfig(configId: number, payload: UpdateConfig): Promise<HttpResponse<IShowConfigTable>> {
+        return new Promise<HttpResponse<IShowConfigTable>>(async (resolve, reject) => {
             try {
                 const configInfo = await this.configRepo.findOne({ where: { config_id: configId } })
                 if (!configInfo) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
@@ -59,8 +59,8 @@ export class ConfigService {
         })
     }
 
-    insertConfig(payload: CreateConfig): Promise<HttpResponse> {
-        return new Promise<HttpResponse>(async (resolve, reject) => {
+    insertConfig(payload: CreateConfig): Promise<HttpResponse<IShowConfigTable>> {
+        return new Promise<HttpResponse<IShowConfigTable>>(async (resolve, reject) => {
             try {
                 const existDescription = await this.configRepo.findOne({ where: { config_description: payload.config_description } })
                 if (existDescription) throw new HttpException(Messages.DUPLICATED_ROW, HttpStatus.BAD_REQUEST)
