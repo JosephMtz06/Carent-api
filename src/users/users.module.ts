@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 //Local imports
-import { Users, UsersContact } from './entities/database/users.entity';
+import { Users } from './entities/database/users.entity';
 import { UsersIdentity, UsersIdentityType } from './entities/database/info-users/identity.entity';
 import { UsersAddressMunicipalities, UsersAddressParishes, UsersAddressStates } from './entities/database/info-users/address.entity';
 import { UsersHierarchyDepartments } from './entities/database/hierarchies/departments-hierarchy.entity';
@@ -13,6 +13,8 @@ import { PositionsService } from './services/positions/positions.service';
 import { AddressService } from './services/address/address.service';
 import { PositionsTypeService } from './services/positions-type/positions-type.service';
 import { UsersController } from './controllers/users.controller';
+import { IdentityTypeService } from './services/identity-type/identity-type.service';
+import { UsersContact } from './entities/database/info-users/contact.entity';
 
 @Module({
     imports: [
@@ -30,7 +32,7 @@ import { UsersController } from './controllers/users.controller';
         ]),
         ControlModule,
     ],
-    providers: [UsersService, DepartmentsService, PositionsService, AddressService, PositionsTypeService],
+    providers: [UsersService, DepartmentsService, PositionsService, AddressService, PositionsTypeService, IdentityTypeService],
     controllers: [UsersController]
 })
 export class UsersModule { }

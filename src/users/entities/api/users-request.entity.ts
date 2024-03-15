@@ -1,26 +1,26 @@
 import { PartialType } from "@nestjs/swagger";
-import { IsDateString, IsNotEmpty, IsNumber, IsOptional, IsString, ValidateNested } from "class-validator";
+import { Type } from "class-transformer";
+import { IsDateString, IsEmail, IsNotEmpty, IsNotEmptyObject, IsNumber, IsOptional, IsPhoneNumber, IsString, ValidateNested } from "class-validator";
 import { ICreateContactUsers, ICreateIdentityUsers, ICreateUsers } from "src/interfaces/users.interface";
 
-class ContactUser implements ICreateContactUsers {
+export class CreateContactUser implements ICreateContactUsers {
     @IsNotEmpty()
-    @IsString()
+    @IsEmail()
     primary_mail: string;
+    @IsOptional()
     @IsNotEmpty()
-    @IsString()
+    @IsEmail()
     secondary_mail?: string;
     @IsNotEmpty()
-    @IsString()
+    @IsPhoneNumber()
     primary_phone: string;
+    @IsOptional()
     @IsNotEmpty()
-    @IsString()
+    @IsPhoneNumber()
     secondary_phone?: string;
 }
 
-export class IdentityUser implements ICreateIdentityUsers {
-    @IsNotEmpty()
-    @IsNumber()
-    user_id: number;
+export class CreateIdentityUser implements ICreateIdentityUsers {
     @IsNotEmpty()
     @IsNumber()
     identity_type_id: number;
@@ -81,10 +81,19 @@ export class CreateUser implements ICreateUsers {
     @IsNotEmpty()
     @IsNumber()
     status_id: number;
+    @IsNotEmptyObject()
+    @IsNotEmpty()
     @ValidateNested()
-    contact: ContactUser;
+    @Type(() => CreateContactUser)
+    contact: CreateContactUser;
+    @IsNotEmptyObject()
+    @IsNotEmpty()
     @ValidateNested()
-    identity: IdentityUser;
+    @Type(() => CreateIdentityUser)
+    identity: CreateIdentityUser;
 }
 
 export class UpdateUser extends PartialType(CreateUser) { }
+
+export class UpdateContact extends PartialType(CreateContactUser) { }
+export class UpdateIdentity extends PartialType(CreateIdentityUser) { }

@@ -8,8 +8,9 @@ import { ControlStatus } from 'src/config/entities/status.entity';
 import { UsersHierarchyDepartments } from 'src/users/entities/database/hierarchies/departments-hierarchy.entity';
 import { UsersHierarchyPositions, UsersPositionType } from 'src/users/entities/database/hierarchies/position-hierarchy.entity';
 import { UsersAddressMunicipalities, UsersAddressParishes, UsersAddressStates } from 'src/users/entities/database/info-users/address.entity';
+import { UsersContact } from 'src/users/entities/database/info-users/contact.entity';
 import { UsersIdentity, UsersIdentityType } from 'src/users/entities/database/info-users/identity.entity';
-import { Users, UsersContact } from 'src/users/entities/database/users.entity';
+import { Users } from 'src/users/entities/database/users.entity';
 
 dotenv.config()
 
@@ -29,16 +30,16 @@ dotenv.config()
                     ControlEncrypts,
                     ControlStatus,
                     ControlNivelsPosition,
+                    UsersContact,
+                    UsersIdentityType,
+                    UsersIdentity,
                     Users,
                     UsersPositionType,
-                    UsersIdentityType,
                     UsersHierarchyDepartments,
                     UsersHierarchyPositions,
                     UsersAddressMunicipalities,
                     UsersAddressParishes,
                     UsersAddressStates,
-                    UsersIdentity,
-                    UsersContact
                 ]
             })
         })

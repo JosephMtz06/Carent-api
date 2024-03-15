@@ -1,6 +1,5 @@
 import { ControlStatus } from "../../../../config/entities/status.entity";
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryColumn, PrimaryGeneratedColumn } from "typeorm";
-import { Users } from "../users.entity";
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class UsersHierarchyDepartments {
@@ -11,10 +10,7 @@ export class UsersHierarchyDepartments {
     @Column({ type: 'int' })
     department_order: number
     //FK Status
-    @ManyToOne(() => ControlStatus, (status) => status.hierarchy_departments)
+    @ManyToOne(() => ControlStatus)
     @JoinColumn({ name: 'status_id' })
     status: ControlStatus
-    //Users Relation
-    @OneToMany(() => Users, (user) => user.hierarchy_departments)
-    users: Users[]
 }

@@ -7,12 +7,19 @@ import HttpResponse from 'src/interfaces/http.interface';
 import IServices from 'src/interfaces/services.interface';
 import { Messages } from 'src/common/messages';
 import { Users } from '../entities/database/users.entity';
-import { CreateUser, UpdateUser } from '../entities/api/users-request.entity';
+import { CreateContactUser, CreateIdentityUser, CreateUser, UpdateUser } from '../entities/api/users-request.entity';
 import { EncryptService } from 'src/config/services/encrypt/encrypt.service';
 import { StatusService } from 'src/config/services/status/status.service';
 import { PositionsService } from './positions/positions.service';
 import { DepartmentsService } from './departments/departments.service';
 import { AddressService } from './address/address.service';
+import { IdentityTypeService } from './identity-type/identity-type.service';
+import { ControlStatus } from 'src/config/entities/status.entity';
+import { UsersHierarchyPositions } from '../entities/database/hierarchies/position-hierarchy.entity';
+import { UsersHierarchyDepartments } from '../entities/database/hierarchies/departments-hierarchy.entity';
+import { UsersAddressParishes } from '../entities/database/info-users/address.entity';
+import { UsersContact } from '../entities/database/info-users/contact.entity';
+import { UsersIdentity } from '../entities/database/info-users/identity.entity';
 
 @Injectable()
 export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
@@ -23,6 +30,7 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
         private departmentService: DepartmentsService,
         private addressService: AddressService,
         private encryptService: EncryptService,
+        private identityTypeService: IdentityTypeService,
         private statusService: StatusService,
     ) { }
 
@@ -35,8 +43,6 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
                         "hierarchy_positions",
                         "hierarchy_departments",
                         "address_parishes",
-                        "contact",
-                        "identity",
                         "status"
                     ]
                 })
@@ -74,17 +80,19 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
             try {
                 const user = await this.userRepo.findOne({ where: { 'user_code': payload.user_code } })
                 if (user) throw new HttpException(Messages.DUPLICATED_ROW, HttpStatus.BAD_REQUEST)
-                // const createUser = this.userRepo.create({
-                //     ...payload,
-                //     'password': Buffer.from(await this.encryptService.encryptData(payload.password), 'base64')
-                // })
-                // //Acomodamos las relaciones
-                // createUser.status = (await this.statusService.findOne(payload.status_id)).body
-                // createUser.hierarchy_positions = (await this.positionService.findOne(payload.position_id)).body;
-                // createUser.hierarchy_departments = (await this.departmentService.findOne(payload.department_id)).body;
-                // createUser.address_parishes = (await this.addressService.findOne(payload.parish_id)).body;
-                // //Guardamos
-                // this.userRepo.save(createUser)
+                const createUser = this.userRepo.create({
+                    ...payload,
+                    'password': Buffer.from(await this.encryptService.encryptData(payload.password), 'base64')
+                })
+                //Acomodamos las relaciones
+                createUser.status = await this.statusInfo(payload.status_id)
+                createUser.hierarchy_positions = await this.positionInfo(payload.position_id);
+                createUser.hierarchy_departments = await this.departmentInfo(payload.department_id);
+                createUser.address_parishes = await this.addressInfo(payload.parish_id);
+                createUser.contact = this.contactRelation(payload.contact)
+                createUser.identity = await this.identityRelation(payload.identity)
+                //Guardamos
+                this.userRepo.save(createUser)
                 resolve({ message: Messages.CREATED_ROW })
             } catch (error) {
                 reject(error)
@@ -98,19 +106,60 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
                 //Verificamos si el usuario existe
                 const user = (await this.findOne(columnId)).body
                 //Si existe hacemos el merge
-                // const updateUser = this.userRepo.merge(
-                //     user,
-                //     {
-                //         ...payload, password: Buffer.from(await this.encryptService.encryptData(payload.password), 'base64')
-                //     })
-                // //Acomodamos las relaciones
-                // updateUser.status = (await this.statusService.findOne(payload.status_id)).body
-                // updateUser.hierarchy_positions = (await this.positionService.findOne(payload.position_id)).body;
-                // updateUser.hierarchy_departments = (await this.departmentService.findOne(payload.department_id)).body;
-                // updateUser.address_parishes = (await this.addressService.findOne(payload.parish_id)).body;
-                // //Guardamos
-                // this.userRepo.save(updateUser)
+                const updateUser = this.userRepo.merge(
+                    user,
+                    {
+                        ...payload, password: Buffer.from(await this.encryptService.encryptData(payload.password), 'base64')
+                    })
+                //Acomodamos las relaciones
+                updateUser.status = await this.statusInfo(payload.status_id)
+                updateUser.hierarchy_positions = await this.positionInfo(payload.position_id);
+                updateUser.hierarchy_departments = await this.departmentInfo(payload.department_id);
+                updateUser.address_parishes = await this.addressInfo(payload.parish_id);
+                updateUser.contact = this.contactRelation(payload.contact, updateUser.user_id)
+                updateUser.identity = await this.identityRelation(payload.identity, updateUser.user_id)
+                //Guardamos
+                this.userRepo.save(updateUser)
                 resolve({ message: Messages.UPDATE_ROW })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    async statusInfo(statusId: number): Promise<ControlStatus> {
+        return (await this.statusService.findOne(statusId)).body
+    }
+
+    private async positionInfo(positionId: number): Promise<UsersHierarchyPositions> {
+        return (await this.positionService.findOne(positionId)).body
+    }
+
+    private async departmentInfo(departmentId: number): Promise<UsersHierarchyDepartments> {
+        return (await this.departmentService.findOne(departmentId)).body
+    }
+
+    private async addressInfo(parishId: number): Promise<UsersAddressParishes> {
+        return (await this.addressService.findOne(parishId)).body
+    }
+
+    private contactRelation(contactInfo: CreateContactUser, contactId: number = null): UsersContact {
+        return {
+            ...contactInfo,
+            contact_id: contactId,
+        }
+    }
+
+    private identityRelation(identityInfo: CreateIdentityUser, identityId: number = null): Promise<UsersIdentity> {
+        return new Promise<UsersIdentity>(async (resolve, reject) => {
+            try {
+                const identityRelation = {
+                    identity_id: identityId,
+                    identity_number: identityInfo.identity_number,
+                    identity_type: (await this.identityTypeService.findOne(identityInfo.identity_type_id)).body
+                }
+
+                resolve(identityRelation)
             } catch (error) {
                 reject(error)
             }
