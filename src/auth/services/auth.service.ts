@@ -12,7 +12,6 @@ export class AuthService {
             try {
                 const user = await this.userService.findPerCode(userCode)
                 const passDB = await this.encryptService.decryptData(user.body.password)
-                console.log(passDB, password)
                 if (password !== passDB) resolve(null)
                 resolve(user.body)
             } catch (error) {

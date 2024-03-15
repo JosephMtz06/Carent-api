@@ -14,7 +14,6 @@ export class CarentStrategy extends PassportStrategy(Strategy, 'local') {
         return new Promise<HttpResponse<Users>>(async (resolve, reject) => {
             try {
                 const user = await this.authService.validateUser(userCode, password)
-                console.log(user)
                 if (!user) throw new UnauthorizedException(Messages.AUTH_ERROR)
                 resolve({ body: user, message: Messages.AUTH_SUCCESS })
             } catch (error) {
