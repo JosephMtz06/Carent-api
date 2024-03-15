@@ -1,4 +1,4 @@
-import { PartialType } from "@nestjs/swagger";
+import { OmitType, PartialType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsDateString, IsEmail, IsNotEmpty, IsNotEmptyObject, IsNumber, IsOptional, IsPhoneNumber, IsString, ValidateNested } from "class-validator";
 import { ICreateContactUsers, ICreateIdentityUsers, ICreateUsers } from "src/interfaces/users.interface";
@@ -78,6 +78,10 @@ export class CreateUser implements ICreateUsers {
     @IsNotEmpty()
     @IsDateString()
     login_date?: Date;
+    @IsOptional()
+    @IsNotEmpty()
+    @IsNumber()
+    is_admin?: number
     @IsNotEmpty()
     @IsNumber()
     status_id: number;
@@ -93,7 +97,20 @@ export class CreateUser implements ICreateUsers {
     identity: CreateIdentityUser;
 }
 
-export class UpdateUser extends PartialType(CreateUser) { }
-
 export class UpdateContact extends PartialType(CreateContactUser) { }
 export class UpdateIdentity extends PartialType(CreateIdentityUser) { }
+
+export class UpdateUser extends PartialType(OmitType(CreateUser, ['contact', 'identity'])) {
+    @IsOptional()
+    @IsNotEmptyObject()
+    @IsNotEmpty()
+    @ValidateNested()
+    @Type(() => UpdateContact)
+    contact?: UpdateContact;
+    @IsOptional()
+    @IsNotEmptyObject()
+    @IsNotEmpty()
+    @ValidateNested()
+    @Type(() => UpdateIdentity)
+    identity?: UpdateIdentity;
+}

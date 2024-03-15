@@ -7,7 +7,7 @@ import HttpResponse from 'src/interfaces/http.interface';
 import IServices from 'src/interfaces/services.interface';
 import { Messages } from 'src/common/messages';
 import { Users } from '../entities/database/users.entity';
-import { CreateContactUser, CreateIdentityUser, CreateUser, UpdateUser } from '../entities/api/users-request.entity';
+import { CreateContactUser, CreateIdentityUser, CreateUser, UpdateContact, UpdateIdentity, UpdateUser } from '../entities/api/users-request.entity';
 import { EncryptService } from 'src/config/services/encrypt/encrypt.service';
 import { StatusService } from 'src/config/services/status/status.service';
 import { PositionsService } from './positions/positions.service';
@@ -43,6 +43,8 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
                         "hierarchy_positions",
                         "hierarchy_departments",
                         "address_parishes",
+                        "contact",
+                        "identity",
                         "status"
                     ]
                 })
@@ -66,6 +68,20 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
                         "identity",
                         "status"
                     ]
+                })
+                if (!user) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
+                resolve({ body: user, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    findPerCode(columnCode: string): Promise<HttpResponse<Users>> {
+        return new Promise<HttpResponse<Users>>(async (resolve, reject) => {
+            try {
+                const user = await this.userRepo.findOne({
+                    where: { 'user_code': columnCode }
                 })
                 if (!user) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
                 resolve({ body: user, message: Messages.SHOW_DATA + this.table })
@@ -107,17 +123,14 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
                 const user = (await this.findOne(columnId)).body
                 //Si existe hacemos el merge
                 const updateUser = this.userRepo.merge(
-                    user,
-                    {
-                        ...payload, password: Buffer.from(await this.encryptService.encryptData(payload.password), 'base64')
-                    })
+                    user, { ...payload, password: user.password })
                 //Acomodamos las relaciones
                 updateUser.status = await this.statusInfo(payload.status_id)
                 updateUser.hierarchy_positions = await this.positionInfo(payload.position_id);
                 updateUser.hierarchy_departments = await this.departmentInfo(payload.department_id);
                 updateUser.address_parishes = await this.addressInfo(payload.parish_id);
-                updateUser.contact = this.contactRelation(payload.contact, updateUser.user_id)
-                updateUser.identity = await this.identityRelation(payload.identity, updateUser.user_id)
+                if (payload.contact) updateUser.contact = this.contactRelation(payload.contact as CreateContactUser, updateUser.user_id)
+                if (payload.identity) updateUser.identity = await this.identityRelation(payload.identity as CreateIdentityUser, updateUser.user_id)
                 //Guardamos
                 this.userRepo.save(updateUser)
                 resolve({ message: Messages.UPDATE_ROW })

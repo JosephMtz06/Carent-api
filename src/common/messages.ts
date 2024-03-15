@@ -8,5 +8,7 @@ export enum Messages {
     UPDATE_ROW = 'Una fila ha sido actualizada',
     DELETE_ROW = 'Una fila ha sido borrada',
     DELETE_ALL_ROWS = 'La tabla seleccionada ha sido vaciada',
-    DUPLICATED_ROW = 'Esta fila que se intenta insertar ya existe en la base de datos'
+    DUPLICATED_ROW = 'Esta fila que se intenta insertar ya existe en la base de datos',
+    AUTH_ERROR = 'El usuario o la contraseña son incorrectos',
+    AUTH_SUCCESS = 'Has ingresado correctamente, bienvenido...'
 }

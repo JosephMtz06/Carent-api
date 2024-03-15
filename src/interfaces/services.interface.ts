@@ -10,6 +10,7 @@ export default interface IServices<Y, T, X> {
     table: string,
     findAll?(): Promise<HttpResponse<Y[]>>,
     findOne?(columnId: number): Promise<HttpResponse<Y>>,
+    findPerCode?(columnCode: string): Promise<HttpResponse<Y>>,
     create?(payload: T): Promise<HttpResponse<Y>>,
     update?(columnId: number, payload: X): Promise<HttpResponse<Y>>
     statusInfo?(statusId: number): Promise<ControlStatus>

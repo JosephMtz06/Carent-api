@@ -25,6 +25,7 @@ export interface ICreateUsers {
     admission_date?: Date,
     departure_date?: Date,
     login_date?: Date,
+    is_admin?: number,
     status_id: number,
     contact: ICreateContactUsers,
     identity: ICreateIdentityUsers
