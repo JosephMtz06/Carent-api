@@ -26,6 +26,12 @@ export class UsersController {
     }
 
     @UseGuards(AdminKeyGuard)
+    @Put('update/pasrests')
+    resetPass() {
+        return this.usersService.resetAllPassword();
+    }
+
+    @UseGuards(AdminKeyGuard)
     @Put('update/:id')
     modify(@Param('id', ParseIntPipe) userId: number, @Body() payload: UpdateUser) {
         return this.usersService.update(userId, payload)

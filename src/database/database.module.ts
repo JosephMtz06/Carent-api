@@ -1,6 +1,10 @@
 import { Global, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import * as dotenv from 'dotenv'
+import { Clients } from 'src/clients/entities/database/clients.entity';
+import { ClientsCountries } from 'src/clients/entities/database/info-clients/countres.entity';
+import { ClientsSectors } from 'src/clients/entities/database/info-clients/sectors.entity';
+import { ClientsServices } from 'src/clients/entities/database/info-clients/services.entity';
 import { Config } from 'src/config/entities/config.entity';
 import { ControlEncrypts } from 'src/config/entities/encrypt.entity';
 import { ControlNivelsPosition } from 'src/config/entities/nivel-position.entity';
@@ -40,6 +44,10 @@ dotenv.config()
                     UsersAddressMunicipalities,
                     UsersAddressParishes,
                     UsersAddressStates,
+                    ClientsCountries,
+                    ClientsSectors,
+                    ClientsServices,
+                    Clients
                 ]
             })
         })

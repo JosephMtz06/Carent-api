@@ -81,7 +81,11 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
         return new Promise<HttpResponse<Users>>(async (resolve, reject) => {
             try {
                 const user = await this.userRepo.findOne({
-                    where: { 'user_code': columnCode }
+                    where: { 'user_code': columnCode },
+                    relations: [
+                        "hierarchy_positions",
+                        "hierarchy_departments",
+                    ]
                 })
                 if (!user) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
                 resolve({ body: user, message: Messages.SHOW_DATA + this.table })
@@ -134,6 +138,26 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
                 //Guardamos
                 this.userRepo.save(updateUser)
                 resolve({ message: Messages.UPDATE_ROW })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    resetAllPassword(): Promise<HttpResponse<string>> {
+        return new Promise<HttpResponse<string>>(async (resolve, reject) => {
+            try {
+                const users = (await this.findAll()).body
+                let updateUsers: Users[] = []
+                for (const [pos, user] of users.entries()) {
+                    updateUsers.push({
+                        ...user,
+                        password: Buffer.from(await this.encryptService.encryptData(user.identity.identity_number), 'base64')
+                    })
+                }
+                //Upgradeamos
+                this.userRepo.save(updateUsers)
+                resolve({ message: Messages.UPDATE_ROWS })
             } catch (error) {
                 reject(error)
             }

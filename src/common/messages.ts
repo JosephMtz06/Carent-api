@@ -6,6 +6,7 @@ export enum Messages {
     NOT_FOUND_ROW = 'El Id sumnistrado en la ruta no coincide con ningun valor en la tabla seleccionada',
     CREATED_ROW = 'Una nueva fila ha sido creada',
     UPDATE_ROW = 'Una fila ha sido actualizada',
+    UPDATE_ROWS = 'Todas las filas han sido actualizadas',
     DELETE_ROW = 'Una fila ha sido borrada',
     DELETE_ALL_ROWS = 'La tabla seleccionada ha sido vaciada',
     DUPLICATED_ROW = 'Esta fila que se intenta insertar ya existe en la base de datos',

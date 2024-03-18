@@ -1,6 +1,6 @@
 import { OmitType, PartialType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsDateString, IsEmail, IsNotEmpty, IsNotEmptyObject, IsNumber, IsOptional, IsPhoneNumber, IsString, ValidateNested } from "class-validator";
+import { IsDateString, IsEmail, IsNotEmpty, IsNotEmptyObject, IsNumber, IsNumberString, IsOptional, IsPhoneNumber, IsString, ValidateNested } from "class-validator";
 import { ICreateContactUsers, ICreateIdentityUsers, ICreateUsers } from "src/interfaces/users.interface";
 
 export class CreateContactUser implements ICreateContactUsers {
@@ -31,7 +31,7 @@ export class CreateIdentityUser implements ICreateIdentityUsers {
 
 export class CreateUser implements ICreateUsers {
     @IsNotEmpty()
-    @IsString()
+    @IsNumberString()
     user_code: string;
     @IsNotEmpty()
     @IsString()

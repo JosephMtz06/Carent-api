@@ -7,7 +7,6 @@ export class AuthController {
     @UseGuards(AuthGuard('local'))
     @Post('login')
     async signIn(@Req() reqLog: Request) {
-        console.log(reqLog)
         return reqLog.user
     }
 }
