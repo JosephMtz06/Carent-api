@@ -9,6 +9,14 @@ import { Config } from 'src/config/entities/config.entity';
 import { ControlEncrypts } from 'src/config/entities/encrypt.entity';
 import { ControlNivelsPosition } from 'src/config/entities/nivel-position.entity';
 import { ControlStatus } from 'src/config/entities/status.entity';
+import { ProjectsAdditionalHours } from 'src/projects/entities/database/additionals/adds-hours.entity';
+import { ProjectsAdditionalValues } from 'src/projects/entities/database/additionals/adds-value.entity';
+import { ProjectsClosure } from 'src/projects/entities/database/additionals/project-closure.entity';
+import { ProjectsDepartmentsAssigned } from 'src/projects/entities/database/assigned/departments-assigned.entity';
+import { ProjectsUsersAssigned } from 'src/projects/entities/database/assigned/users-assigned.entity';
+import { ProjectsCompanies } from 'src/projects/entities/database/info-projects/companies.entity';
+import { ProjectsCurrencies } from 'src/projects/entities/database/info-projects/currencies.entity';
+import { Projects } from 'src/projects/entities/database/projects.entity';
 import { UsersHierarchyDepartments } from 'src/users/entities/database/hierarchies/departments-hierarchy.entity';
 import { UsersHierarchyPositions, UsersPositionType } from 'src/users/entities/database/hierarchies/position-hierarchy.entity';
 import { UsersAddressMunicipalities, UsersAddressParishes, UsersAddressStates } from 'src/users/entities/database/info-users/address.entity';
@@ -47,7 +55,15 @@ dotenv.config()
                     ClientsCountries,
                     ClientsSectors,
                     ClientsServices,
-                    Clients
+                    Clients,
+                    ProjectsCurrencies,
+                    ProjectsCompanies,
+                    Projects,
+                    ProjectsDepartmentsAssigned,
+                    ProjectsUsersAssigned,
+                    ProjectsAdditionalHours,
+                    ProjectsAdditionalValues,
+                    ProjectsClosure
                 ]
             })
         })
