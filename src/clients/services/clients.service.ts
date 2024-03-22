@@ -9,6 +9,7 @@ import { Messages } from 'src/common/messages';
 import { UsersService } from 'src/users/services/users.service';
 import { SectorsService } from './sectors/sectors.service';
 import { ClientsServicesService } from './clients-services/clients-services.service';
+import { StatusService } from 'src/config/services/status/status.service';
 
 @Injectable()
 export class ClientsService implements IServices<Clients, CreateClients, UpdateClients> {
@@ -18,7 +19,8 @@ export class ClientsService implements IServices<Clients, CreateClients, UpdateC
         @InjectRepository(Clients) private clientRepo: Repository<Clients>,
         private usersServices: UsersService,
         private sectorServices: SectorsService,
-        private clientServiceServices: ClientsServicesService
+        private clientServiceServices: ClientsServicesService,
+        private statusService: StatusService
     ) { }
 
     findAll(): Promise<HttpResponse<Clients[]>> {
@@ -88,13 +90,37 @@ export class ClientsService implements IServices<Clients, CreateClients, UpdateC
     create(payload: CreateClients): Promise<HttpResponse<Clients>> {
         return new Promise<HttpResponse<Clients>>(async (resolve, reject) => {
             try {
-                const client = await this.findPerCode(payload.client_code)
+                const client = await this.clientRepo.findOne({ where: { 'client_code': payload.client_code } })
                 if (client) throw new HttpException(Messages.DUPLICATED_ROW, HttpStatus.BAD_REQUEST)
                 const createClients = this.clientRepo.create(payload)
                 //Acomodamos las relaciones
                 createClients.users = (await this.usersServices.findOne(payload.partner_id)).body
                 createClients.sectors = (await this.sectorServices.findOne(payload.sector_id)).body
                 createClients.services = (await this.clientServiceServices.findOne(payload.service_id)).body
+                createClients.status = (await this.statusService.findOne(payload.status_id)).body
+                //Guardamos
+                this.clientRepo.save(createClients)
+                resolve({ message: Messages.CREATED_ROW })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    update(columnId: number, payload: UpdateClients): Promise<HttpResponse<Clients>> {
+        return new Promise<HttpResponse<Clients>>(async (resolve, reject) => {
+            try {
+                const client = (await this.findOne(columnId)).body
+                //Si existe el cliente actualizamos
+                const updateClient = this.clientRepo.merge(client, payload)
+                //Relaciones
+                updateClient.users = (await this.usersServices.findOne(payload.partner_id)).body
+                updateClient.sectors = (await this.sectorServices.findOne(payload.sector_id)).body
+                updateClient.services = (await this.clientServiceServices.findOne(payload.service_id)).body
+                updateClient.status = (await this.statusService.findOne(payload.status_id)).body
+                //Guardamos
+                this.clientRepo.save(updateClient)
+                resolve({ message: Messages.UPDATE_ROW })
             } catch (error) {
                 reject(error)
             }

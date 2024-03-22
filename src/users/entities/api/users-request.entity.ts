@@ -100,7 +100,7 @@ export class CreateUser implements ICreateUsers {
 export class UpdateContact extends PartialType(CreateContactUser) { }
 export class UpdateIdentity extends PartialType(CreateIdentityUser) { }
 
-export class UpdateUser extends PartialType(OmitType(CreateUser, ['contact', 'identity'])) {
+export class UpdateUser extends PartialType(OmitType(CreateUser, ['contact', 'identity', 'user_code'])) {
     @IsOptional()
     @IsNotEmptyObject()
     @IsNotEmpty()

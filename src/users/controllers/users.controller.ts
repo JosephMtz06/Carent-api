@@ -7,33 +7,33 @@ import { CreateUser, UpdateUser } from '../entities/api/users-request.entity';
 @UseGuards(ApiKeyGuard)
 @Controller('users')
 export class UsersController {
-    constructor(private readonly usersService: UsersService) { }
+    constructor(private userService: UsersService) { }
 
     @Get()
     getAll() {
-        return this.usersService.findAll()
-    }
-
-    @Get(':id')
-    showOne(@Param('id', ParseIntPipe) userId: number) {
-        return this.usersService.findOne(userId)
-    }
+        return this.userService.findAll()
+    };
 
     @UseGuards(AdminKeyGuard)
     @Post('create')
     generate(@Body() payload: CreateUser) {
-        return this.usersService.create(payload)
-    }
-
-    @UseGuards(AdminKeyGuard)
-    @Put('update/pasrests')
-    resetPass() {
-        return this.usersService.resetAllPassword();
+        return this.userService.create(payload)
     }
 
     @UseGuards(AdminKeyGuard)
     @Put('update/:id')
-    modify(@Param('id', ParseIntPipe) userId: number, @Body() payload: UpdateUser) {
-        return this.usersService.update(userId, payload)
+    modify(@Param('id', ParseIntPipe) columnId: number, @Body() payload: UpdateUser) {
+        return this.userService.update(columnId, payload)
+    }
+
+    @Get(':id')
+    getOne(@Param('id', ParseIntPipe) columnId: number) {
+        return this.userService.findOne(columnId)
+    };
+
+    @UseGuards(AdminKeyGuard)
+    @Put('reset/pass')
+    resetPass() {
+        return this.userService.resetAllPassword();
     }
 }

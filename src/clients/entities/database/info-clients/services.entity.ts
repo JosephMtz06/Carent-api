@@ -1,4 +1,4 @@
-import { ControlStatus } from "src/config/entities/status.entity";
+import { ControlStatus } from "../../../../config/entities/status.entity";
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()

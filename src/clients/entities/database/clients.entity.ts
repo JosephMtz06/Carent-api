@@ -1,9 +1,9 @@
-import { Users } from "src/users/entities/database/users.entity";
+import { Users } from "../../../users/entities/database/users.entity";
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { ClientsCountries } from "./info-clients/countres.entity";
 import { ClientsSectors } from "./info-clients/sectors.entity";
 import { ClientsServices } from "./info-clients/services.entity";
-import { ControlStatus } from "src/config/entities/status.entity";
+import { ControlStatus } from "../../../config/entities/status.entity";
 
 @Entity()
 export class Clients {
@@ -35,7 +35,7 @@ export class Clients {
     tax_mail: string
     //FK Sector
     @ManyToOne(() => ClientsSectors)
-    @JoinColumn({ referencedColumnName: "sector_id", name: "name" })
+    @JoinColumn({ referencedColumnName: "sector_id", name: "sector_id" })
     sectors: ClientsSectors
     //FK Services
     @ManyToOne(() => ClientsServices)
@@ -43,6 +43,6 @@ export class Clients {
     services: ClientsServices
     //FK Status
     @ManyToOne(() => ControlStatus)
-    @JoinColumn({ referencedColumnName: "status_id", name: "name_id" })
+    @JoinColumn({ referencedColumnName: "status_id", name: "status_id" })
     status: ControlStatus
 }

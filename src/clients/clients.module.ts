@@ -10,6 +10,7 @@ import { CountriesService } from './services/countries/countries.service';
 import { SectorsService } from './services/sectors/sectors.service';
 import { ClientsServicesService } from './services/clients-services/clients-services.service';
 import { UsersModule } from 'src/users/users.module';
+import { ClientsController } from './controllers/clients.controller';
 
 @Module({
     imports: [
@@ -22,6 +23,7 @@ import { UsersModule } from 'src/users/users.module';
         ControlModule,
         UsersModule
     ],
-    providers: [ClientsService, CountriesService, SectorsService, ClientsServicesService]
+    providers: [ClientsService, CountriesService, SectorsService, ClientsServicesService],
+    controllers: [ClientsController]
 })
 export class ClientsModule { }

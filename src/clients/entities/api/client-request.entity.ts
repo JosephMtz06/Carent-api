@@ -1,4 +1,4 @@
-import { PartialType } from "@nestjs/swagger";
+import { OmitType, PartialType } from "@nestjs/swagger";
 import { IsEmail, IsNotEmpty, IsNumber, IsNumberString, IsOptional, IsPhoneNumber, IsString } from "class-validator";
 import { ICreateClients } from "src/interfaces/clients.interface";
 
@@ -44,4 +44,4 @@ export class CreateClients implements ICreateClients {
     status_id: number;
 }
 
-export class UpdateClients extends PartialType(CreateClients) { }
+export class UpdateClients extends PartialType(OmitType(CreateClients, ['client_code'])) { }
