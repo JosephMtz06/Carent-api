@@ -24,6 +24,14 @@ import { UsersIdentity } from '../entities/database/info-users/identity.entity';
 @Injectable()
 export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
     table = 'users'
+    relationsTable: string[] = [
+        "hierarchy_positions",
+        "hierarchy_departments",
+        "address_parishes",
+        "contact",
+        "identity",
+        "status"
+    ];
     constructor(
         @InjectRepository(Users) private userRepo: Repository<Users>,
         private positionService: PositionsService,
@@ -39,14 +47,7 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
         return new Promise<HttpResponse<Users[]>>(async (resolve, reject) => {
             try {
                 const users = await this.userRepo.find({
-                    relations: [
-                        "hierarchy_positions",
-                        "hierarchy_departments",
-                        "address_parishes",
-                        "contact",
-                        "identity",
-                        "status"
-                    ]
+                    relations: this.relationsTable
                 })
                 resolve({ body: users, message: Messages.SHOW_DATA + this.table })
             } catch (error) {
@@ -60,14 +61,7 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
             try {
                 const user = await this.userRepo.findOne({
                     where: { 'user_id': columnId },
-                    relations: [
-                        "hierarchy_positions",
-                        "hierarchy_departments",
-                        "address_parishes",
-                        "contact",
-                        "identity",
-                        "status"
-                    ]
+                    relations: this.relationsTable
                 })
                 if (!user) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
                 resolve({ body: user, message: Messages.SHOW_DATA + this.table })

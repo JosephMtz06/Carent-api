@@ -24,6 +24,7 @@ import { ClientsController } from './controllers/clients.controller';
         UsersModule
     ],
     providers: [ClientsService, CountriesService, SectorsService, ClientsServicesService],
-    controllers: [ClientsController]
+    controllers: [ClientsController],
+    exports: [ClientsService]
 })
 export class ClientsModule { }

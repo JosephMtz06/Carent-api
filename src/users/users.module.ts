@@ -34,6 +34,6 @@ import { UsersContact } from './entities/database/info-users/contact.entity';
     ],
     providers: [UsersService, DepartmentsService, PositionsService, AddressService, PositionsTypeService, IdentityTypeService],
     controllers: [UsersController],
-    exports: [UsersService]
+    exports: [UsersService, DepartmentsService]
 })
 export class UsersModule { }

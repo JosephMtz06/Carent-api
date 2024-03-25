@@ -8,6 +8,7 @@ import HttpResponse from "./http.interface";
  */
 export default interface IServices<Y, T, X> {
     table: string,
+    relationsTable: string[],
     findAll?(): Promise<HttpResponse<Y[]>>,
     findOne?(columnId: number): Promise<HttpResponse<Y>>,
     findPerCode?(columnCode: string): Promise<HttpResponse<Y>>,

@@ -9,6 +9,7 @@ import { Repository } from 'typeorm';
 @Injectable()
 export class PositionsTypeService implements IServices<UsersPositionType, undefined, undefined> {
     table: string = 'Positions Type';
+    relationsTable: string[] = [];
 
     constructor(@InjectRepository(UsersPositionType) private userPoRepo: Repository<UsersPositionType>) { }
 

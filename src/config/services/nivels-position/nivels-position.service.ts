@@ -9,6 +9,8 @@ import { Repository } from 'typeorm';
 @Injectable()
 export class NivelsPositionService implements IServices<ControlNivelsPosition, undefined, undefined> {
     table = 'control_nivels_position'
+    relationsTable: string[] = [];
+
     constructor(@InjectRepository(ControlNivelsPosition) private nivelRepo: Repository<ControlNivelsPosition>) { }
 
     findAll(): Promise<HttpResponse<ControlNivelsPosition[]>> {

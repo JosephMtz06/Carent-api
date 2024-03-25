@@ -9,13 +9,14 @@ import { Repository } from 'typeorm';
 @Injectable()
 export class AddressService implements IServices<UsersAddressParishes, undefined, undefined> {
     table: string = 'Users Address';
+    relationsTable: string[] = ['address_municipalities'];
 
     constructor(@InjectRepository(UsersAddressParishes) private addressRepo: Repository<UsersAddressParishes>) { }
 
     findAll(): Promise<HttpResponse<UsersAddressParishes[]>> {
         return new Promise<HttpResponse<UsersAddressParishes[]>>(async (resolve, reject) => {
             try {
-                const adresses = await this.addressRepo.find({ relations: ['address_municipalities'] })
+                const adresses = await this.addressRepo.find({ relations: this.relationsTable })
                 resolve({ body: adresses, message: Messages.SHOW_DATA + this.table })
             } catch (error) {
                 reject(error)
@@ -28,7 +29,7 @@ export class AddressService implements IServices<UsersAddressParishes, undefined
             try {
                 const address = await this.addressRepo.findOne({
                     where: { 'parish_id': columnId },
-                    relations: ['address_municipalities']
+                    relations: this.relationsTable
                 })
                 if (!address) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
                 resolve({ body: address, message: Messages.SHOW_DATA + this.table })

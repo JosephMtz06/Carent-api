@@ -9,6 +9,7 @@ import { Repository } from 'typeorm';
 @Injectable()
 export class StatusService implements IServices<ControlStatus, undefined, undefined> {
     table = 'status'
+    relationsTable: string[] = [];
 
     constructor(@InjectRepository(ControlStatus) private statusRepo: Repository<ControlStatus>) { }
 

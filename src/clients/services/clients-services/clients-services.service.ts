@@ -9,13 +9,14 @@ import { Repository } from 'typeorm';
 @Injectable()
 export class ClientsServicesService implements IServices<ClientsServices, undefined, undefined> {
     table: string = 'Client Services';
+    relationsTable: string[] = ['status'];
 
     constructor(@InjectRepository(ClientsServices) private clientSerRepo: Repository<ClientsServices>) { }
 
     findAll(): Promise<HttpResponse<ClientsServices[]>> {
         return new Promise<HttpResponse<ClientsServices[]>>(async (resolve, reject) => {
             try {
-                const clientServices = await this.clientSerRepo.find()
+                const clientServices = await this.clientSerRepo.find({ relations: this.relationsTable })
                 resolve({ body: clientServices, message: Messages.SHOW_DATA + this.table })
             } catch (error) {
                 reject(error)
@@ -26,7 +27,10 @@ export class ClientsServicesService implements IServices<ClientsServices, undefi
     findOne(columnId: number): Promise<HttpResponse<ClientsServices>> {
         return new Promise<HttpResponse<ClientsServices>>(async (resolve, reject) => {
             try {
-                const clientService = await this.clientSerRepo.findOne({ where: { 'service_id': columnId } })
+                const clientService = await this.clientSerRepo.findOne({
+                    where: { 'service_id': columnId },
+                    relations: this.relationsTable
+                })
                 if (!clientService) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
                 resolve({ body: clientService, message: Messages.SHOW_DATA + this.table })
             } catch (error) {
