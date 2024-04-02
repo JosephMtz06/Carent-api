@@ -1,0 +1,14 @@
+import { ControlStatus } from "../../../../config/entities/status.entity";
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+
+@Entity()
+export class LoadAdminConcept {
+    @PrimaryGeneratedColumn()
+    admin_hour_concept_id: number
+    @Column({ type: 'varchar', length: 250 })
+    admin_hour_concept_description: string
+    //FK Status
+    @ManyToOne(() => ControlStatus)
+    @JoinColumn({ referencedColumnName: 'status_id', name: 'status_id' })
+    status: ControlStatus
+}

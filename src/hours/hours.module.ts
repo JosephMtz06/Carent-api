@@ -1,0 +1,27 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { LoadStatus } from './entities/database/status-load.entity';
+import { LoadAdminConcept } from './entities/database/admin-hours/concepts-admin.entity';
+import { LoadAdminHours } from './entities/database/admin-hours/admin-hours.entity';
+import { LoadProjectHours } from './entities/database/projects-hours/project-hours.entity';
+import { UsersModule } from 'src/users/users.module';
+import { ProjectsModule } from 'src/projects/projects.module';
+import { ConceptAdminHoursService } from './services/concept-admin-hours/concept-admin-hours.service';
+import { AdminHoursService } from './services/admin-hours/admin-hours.service';
+import { ProjectHoursService } from './services/project-hours/project-hours.service';
+import { StatusLoadService } from './services/status-load.service';
+
+@Module({
+    imports: [
+        TypeOrmModule.forFeature([
+            LoadStatus,
+            LoadAdminConcept,
+            LoadAdminHours,
+            LoadProjectHours
+        ]),
+        UsersModule,
+        ProjectsModule
+    ],
+    providers: [ConceptAdminHoursService, AdminHoursService, ProjectHoursService, StatusLoadService]
+})
+export class HoursModule { }

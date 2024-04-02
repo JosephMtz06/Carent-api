@@ -14,6 +14,10 @@ import { Config } from 'src/config/entities/config.entity';
 import { ControlEncrypts } from 'src/config/entities/encrypt.entity';
 import { ControlNivelsPosition } from 'src/config/entities/nivel-position.entity';
 import { ControlStatus } from 'src/config/entities/status.entity';
+import { LoadAdminHours } from 'src/hours/entities/database/admin-hours/admin-hours.entity';
+import { LoadAdminConcept } from 'src/hours/entities/database/admin-hours/concepts-admin.entity';
+import { LoadProjectHours } from 'src/hours/entities/database/projects-hours/project-hours.entity';
+import { LoadStatus } from 'src/hours/entities/database/status-load.entity';
 import { ProjectsAdditionalHours } from 'src/projects/entities/database/additionals/adds-hours.entity';
 import { ProjectsAdditionalValues } from 'src/projects/entities/database/additionals/adds-value.entity';
 import { ProjectsClosure } from 'src/projects/entities/database/additionals/project-closure.entity';
@@ -74,7 +78,11 @@ dotenv.config()
                     BillingsIva,
                     BillingsIslr,
                     BillingsRetentionIva,
-                    Billings
+                    Billings,
+                    LoadStatus,
+                    LoadAdminConcept,
+                    LoadAdminHours,
+                    LoadProjectHours
                 ]
             })
         })
