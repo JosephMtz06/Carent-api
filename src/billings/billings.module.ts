@@ -12,6 +12,8 @@ import { BillingsIvaService } from './services/billings-iva/billings-iva.service
 import { BillingsIvaRetentionService } from './services/billings-iva-retention/billings-iva-retention.service';
 import { BillingsIslrService } from './services/billings-islr/billings-islr.service';
 import { BillingsService } from './services/billings.service';
+import { BillingsConceptsService } from './services/billings-concepts/billings-concepts.service';
+import { BillingsConceptsTypeService } from './services/billings-concepts-type/billings-concepts-type.service';
 import { BillingsController } from './controllers/billings.controller';
 
 @Module({
@@ -28,7 +30,7 @@ import { BillingsController } from './controllers/billings.controller';
         UsersModule,
         ProjectsModule
     ],
-    providers: [BillingsConcepts, BillingsConceptsType, BillingsIvaService, BillingsIvaRetentionService, BillingsIslrService, BillingsService],
-    controllers: [BillingsController]
+    controllers: [BillingsController],
+    providers: [BillingsConceptsService, BillingsConceptsTypeService, BillingsIvaService, BillingsIvaRetentionService, BillingsIslrService, BillingsService]
 })
 export class BillingsModule { }

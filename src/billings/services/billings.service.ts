@@ -72,13 +72,14 @@ export class BillingsService implements IServices<Billings, CreateBillings, Upda
             try {
                 //Preparamos la informacion
                 const createBilling = this.billingRepo.create(payload)
-                //Acomodamos las relaciones
-                createBilling.billing_cancel = (await this.findOne(payload.billing_cancel_id)).body
-                createBilling.projects = (await this.projectService.findOne(payload.project_id)).body
-                createBilling.billing_concept = (await this.billConceptService.findOne(payload.bill_concept_id)).body
+                //Acomodamos las relaciones opcionales
+                if (payload.billing_cancel_id) createBilling.billing_cancel = (await this.findOne(payload.billing_cancel_id)).body
                 createBilling.billing_iva = (await this.ivaService.findOne(payload.iva_id)).body
                 createBilling.billing_islr = (await this.islrService.findOne(payload.islr_id)).body
                 createBilling.billing_retention_iva = (await this.retentionIvaService.findOne(payload.retention_id)).body
+                //Relaciones obligatorias
+                createBilling.projects = (await this.projectService.findOne(payload.project_id)).body
+                createBilling.billing_concept = (await this.billConceptService.findOne(payload.bill_concept_id)).body
                 createBilling.users = (await this.userService.findOne(payload.biller_id)).body
                 createBilling.status = (await this.statusService.findOne(payload.status_id)).body
                 //Guardamos y devolvemos
@@ -98,7 +99,7 @@ export class BillingsService implements IServices<Billings, CreateBillings, Upda
                 //Si existe acomodamos el merge
                 const updateBilling = this.billingRepo.merge(billing, payload)
                 //Acomodamos las relaciones
-                updateBilling.billing_cancel = (await this.findOne(payload.billing_cancel_id)).body
+                if (payload.billing_cancel_id) updateBilling.billing_cancel = (await this.findOne(payload.billing_cancel_id)).body
                 updateBilling.projects = (await this.projectService.findOne(payload.project_id)).body
                 updateBilling.billing_concept = (await this.billConceptService.findOne(payload.bill_concept_id)).body
                 updateBilling.billing_iva = (await this.ivaService.findOne(payload.iva_id)).body

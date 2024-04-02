@@ -1,11 +1,11 @@
-import { Projects } from "src/projects/entities/database/projects.entity";
+import { Projects } from "../../../projects/entities/database/projects.entity";
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { BillingsConcepts } from "./concepts/concepts.entity";
 import { BillingsIva } from "./taxes/iva.entity";
 import { BillingsIslr } from "./taxes/islr.entity";
 import { BillingsRetentionIva } from "./taxes/iva-retention.entity";
-import { Users } from "src/users/entities/database/users.entity";
-import { ControlStatus } from "src/config/entities/status.entity";
+import { Users } from "../../../users/entities/database/users.entity";
+import { ControlStatus } from "../../../config/entities/status.entity";
 
 @Entity()
 export class Billings {
@@ -26,7 +26,6 @@ export class Billings {
     @Column({ type: 'date', nullable: true })
     payment_date?: Date
     //Auto Reference
-    @Column({ nullable: true })
     @ManyToOne(() => Billings)
     @JoinColumn({ referencedColumnName: 'billing_id', name: 'billing_cancel_id' })
     billing_cancel?: Billings
@@ -39,17 +38,14 @@ export class Billings {
     @JoinColumn({ referencedColumnName: 'bill_concept_id', name: 'bill_concept_id' })
     billing_concept: BillingsConcepts
     //IVA FK
-    @Column({ nullable: true })
     @ManyToOne(() => BillingsIva)
     @JoinColumn({ referencedColumnName: 'iva_id', name: 'iva_id' })
     billing_iva?: BillingsIva
     //ISLR FK
-    @Column({ nullable: true })
     @ManyToOne(() => BillingsIslr)
     @JoinColumn({ referencedColumnName: 'islr_id', name: 'islr_id' })
     billing_islr?: BillingsIslr
     //Retencion IVA FK
-    @Column({ nullable: true })
     @ManyToOne(() => BillingsRetentionIva)
     @JoinColumn({ referencedColumnName: 'retention_id', name: 'retention_id' })
     billing_retention_iva?: BillingsRetentionIva

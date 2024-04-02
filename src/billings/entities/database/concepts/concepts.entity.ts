@@ -9,6 +9,7 @@ export class BillingsConceptsType {
     bill_concept_type_description: string
 }
 
+@Entity()
 export class BillingsConcepts {
     @PrimaryGeneratedColumn()
     bill_concept_id: number
