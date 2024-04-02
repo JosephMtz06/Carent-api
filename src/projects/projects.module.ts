@@ -41,6 +41,7 @@ import { ClosureController } from './controllers/projects-closure/closure.contro
         ClientsModule
     ],
     providers: [ProjectsService, CurrenciesService, CompaniesService, DepartmentsAssignedService, UsersAssignedService, AdditionalValueService, AdditionalHoursService, ClosureProjectsService],
-    controllers: [ProjectsController, ProjectsAssignedController, AdditionalController, ClosureController]
+    controllers: [ProjectsController, ProjectsAssignedController, AdditionalController, ClosureController],
+    exports: [ProjectsService]
 })
 export class ProjectsModule { }

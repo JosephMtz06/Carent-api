@@ -9,6 +9,7 @@ import { ApiKeyGuard } from './auth/guards/api-key/api-key.guard';
 import { UsersModule } from './users/users.module';
 import { ClientsModule } from './clients/clients.module';
 import { ProjectsModule } from './projects/projects.module';
+import { BillingsModule } from './billings/billings.module';
 
 @Module({
   imports: [
@@ -21,7 +22,8 @@ import { ProjectsModule } from './projects/projects.module';
     AuthModule,
     UsersModule,
     ClientsModule,
-    ProjectsModule],
+    ProjectsModule,
+    BillingsModule],
   controllers: [],
   providers: [],
 })

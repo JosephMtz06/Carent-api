@@ -1,6 +1,11 @@
 import { Global, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import * as dotenv from 'dotenv'
+import { Billings } from 'src/billings/entities/database/billings.entity';
+import { BillingsConcepts, BillingsConceptsType } from 'src/billings/entities/database/concepts/concepts.entity';
+import { BillingsIslr } from 'src/billings/entities/database/taxes/islr.entity';
+import { BillingsRetentionIva } from 'src/billings/entities/database/taxes/iva-retention.entity';
+import { BillingsIva } from 'src/billings/entities/database/taxes/iva.entity';
 import { Clients } from 'src/clients/entities/database/clients.entity';
 import { ClientsCountries } from 'src/clients/entities/database/info-clients/countres.entity';
 import { ClientsSectors } from 'src/clients/entities/database/info-clients/sectors.entity';
@@ -63,7 +68,13 @@ dotenv.config()
                     ProjectsUsersAssigned,
                     ProjectsAdditionalHours,
                     ProjectsAdditionalValues,
-                    ProjectsClosure
+                    ProjectsClosure,
+                    BillingsConceptsType,
+                    BillingsConcepts,
+                    BillingsIva,
+                    BillingsIslr,
+                    BillingsRetentionIva,
+                    Billings
                 ]
             })
         })
