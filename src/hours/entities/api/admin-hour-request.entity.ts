@@ -10,7 +10,7 @@ export class CreateAdminHour extends CreateHour implements ICreateAdminHour {
     @IsOptional()
     @IsNotEmpty()
     @IsNumber()
-    approved_by?: number;
+    approved_user_id?: number;
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()

@@ -20,7 +20,7 @@ export class LoadProjectHours {
     //Supervisor User FK
     @ManyToOne(() => ProjectsUsersAssigned)
     @JoinColumn({ referencedColumnName: 'user_assigned_id', name: 'user_assigned_id' })
-    user_assigned: Users
+    user_assigned: ProjectsUsersAssigned
     //Status Load FK
     @ManyToOne(() => LoadStatus)
     @JoinColumn({ referencedColumnName: 'status_load_id', name: 'status_load_id' })

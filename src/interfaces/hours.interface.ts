@@ -8,7 +8,7 @@ export interface InfoHour {
 
 export interface ICreateAdminHour {
     admin_hour_concept_id: number,
-    approved_by?: number,
+    approved_user_id?: number,
     approved_date?: Date,
 }
 

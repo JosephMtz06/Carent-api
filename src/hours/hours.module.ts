@@ -10,6 +10,8 @@ import { ConceptAdminHoursService } from './services/concept-admin-hours/concept
 import { AdminHoursService } from './services/admin-hours/admin-hours.service';
 import { ProjectHoursService } from './services/project-hours/project-hours.service';
 import { StatusLoadService } from './services/status-load.service';
+import { ProjectHoursController } from './controllers/project-hours/project-hours.controller';
+import { AdminHoursController } from './controllers/admin-hours/admin-hours.controller';
 
 @Module({
     imports: [
@@ -22,6 +24,7 @@ import { StatusLoadService } from './services/status-load.service';
         UsersModule,
         ProjectsModule
     ],
-    providers: [ConceptAdminHoursService, AdminHoursService, ProjectHoursService, StatusLoadService]
+    providers: [ConceptAdminHoursService, AdminHoursService, ProjectHoursService, StatusLoadService],
+    controllers: [ProjectHoursController, AdminHoursController]
 })
 export class HoursModule { }

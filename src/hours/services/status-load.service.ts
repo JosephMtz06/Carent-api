@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { LoadStatus } from '../entities/database/status-load.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -7,11 +7,10 @@ import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
 
 @Injectable()
-export class StatusLoadService implements IServices<LoadStatus, undefined, undefined> {
-    table: string = "Load status";
-    relationsTable: string[] = [];
-
-    constructor(@InjectRepository(LoadStatus) private statuLoadRepo: Repository<LoadStatus>) { }
+export class StatusLoadService extends ServicesPropierties implements IServices<LoadStatus, undefined, undefined> {
+    constructor(@InjectRepository(LoadStatus) private statuLoadRepo: Repository<LoadStatus>) {
+        super("Load status")
+    }
 
     findAll(): Promise<HttpResponse<LoadStatus[]>> {
         return new Promise<HttpResponse<LoadStatus[]>>(async (resolve, reject) => {
