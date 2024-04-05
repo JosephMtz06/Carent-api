@@ -122,7 +122,7 @@ export class UsersService extends ServicesPropierties implements IServices<Users
                 const user = (await this.findOne(columnId)).body
                 //Si existe hacemos el merge
                 const updateUser = this.userRepo.merge(
-                    user, { ...payload, password: user.password })
+                    user, { ...payload, password: Buffer.from(await this.encryptService.encryptData(payload.password), 'base64') })
                 //Acomodamos las relaciones
                 updateUser.status = await this.statusInfo(payload.status_id)
                 updateUser.hierarchy_positions = await this.positionInfo(payload.position_id);
