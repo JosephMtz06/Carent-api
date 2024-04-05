@@ -3,15 +3,14 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { BillingsIva } from 'src/billings/entities/database/taxes/iva.entity';
 import { Messages } from 'src/common/messages';
 import HttpResponse from 'src/interfaces/http.interface';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { Repository } from 'typeorm';
 
 @Injectable()
-export class BillingsIvaService implements IServices<BillingsIva, undefined, undefined> {
-    table: string = "Billings Iva";
-    relationsTable: string[] = ["status"];
-
-    constructor(@InjectRepository(BillingsIva) private billIvaRepo: Repository<BillingsIva>) { }
+export class BillingsIvaService extends ServicesPropierties implements IServices<BillingsIva, undefined, undefined> {
+    constructor(@InjectRepository(BillingsIva) private billIvaRepo: Repository<BillingsIva>) {
+        super("Billings Iva", ["status"])
+    }
 
     findAll(): Promise<HttpResponse<BillingsIva[]>> {
         return new Promise<HttpResponse<BillingsIva[]>>(async (resolve, reject) => {

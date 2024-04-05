@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { Clients } from '../entities/database/clients.entity';
 import { CreateClients, UpdateClients } from '../entities/api/client-request.entity';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -13,16 +13,7 @@ import { StatusService } from 'src/config/services/status/status.service';
 import { CountriesService } from './countries/countries.service';
 
 @Injectable()
-export class ClientsService implements IServices<Clients, CreateClients, UpdateClients> {
-    table: string = "clients";
-    relationsTable: string[] = [
-        'users',
-        'countries',
-        'sectors',
-        'services',
-        'status'
-    ];
-
+export class ClientsService extends ServicesPropierties implements IServices<Clients, CreateClients, UpdateClients> {
     constructor(
         @InjectRepository(Clients) private clientRepo: Repository<Clients>,
         private usersServices: UsersService,
@@ -30,7 +21,15 @@ export class ClientsService implements IServices<Clients, CreateClients, UpdateC
         private clientServiceServices: ClientsServicesService,
         private countriesService: CountriesService,
         private statusService: StatusService
-    ) { }
+    ) {
+        super("clients", [
+            'users',
+            'countries',
+            'sectors',
+            'services',
+            'status'
+        ])
+    }
 
     findAll(): Promise<HttpResponse<Clients[]>> {
         return new Promise<HttpResponse<Clients[]>>(async (resolve, reject) => {

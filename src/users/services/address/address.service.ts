@@ -2,16 +2,16 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Messages } from 'src/common/messages';
 import HttpResponse from 'src/interfaces/http.interface';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { UsersAddressParishes } from 'src/users/entities/database/info-users/address.entity';
 import { Repository } from 'typeorm';
 
 @Injectable()
-export class AddressService implements IServices<UsersAddressParishes, undefined, undefined> {
-    table: string = 'Users Address';
-    relationsTable: string[] = ['address_municipalities'];
+export class AddressService extends ServicesPropierties implements IServices<UsersAddressParishes, undefined, undefined> {
 
-    constructor(@InjectRepository(UsersAddressParishes) private addressRepo: Repository<UsersAddressParishes>) { }
+    constructor(@InjectRepository(UsersAddressParishes) private addressRepo: Repository<UsersAddressParishes>) {
+        super('Users Address', ['address_municipalities'])
+    }
 
     findAll(): Promise<HttpResponse<UsersAddressParishes[]>> {
         return new Promise<HttpResponse<UsersAddressParishes[]>>(async (resolve, reject) => {

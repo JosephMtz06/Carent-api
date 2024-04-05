@@ -4,7 +4,7 @@ import { Repository } from 'typeorm';
 
 //Local imports
 import HttpResponse from 'src/interfaces/http.interface';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { Messages } from 'src/common/messages';
 import { Users } from '../entities/database/users.entity';
 import { CreateContactUser, CreateIdentityUser, CreateUser, UpdateContact, UpdateIdentity, UpdateUser } from '../entities/api/users-request.entity';
@@ -22,16 +22,8 @@ import { UsersContact } from '../entities/database/info-users/contact.entity';
 import { UsersIdentity } from '../entities/database/info-users/identity.entity';
 
 @Injectable()
-export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
-    table = 'users'
-    relationsTable: string[] = [
-        "hierarchy_positions",
-        "hierarchy_departments",
-        "address_parishes",
-        "contact",
-        "identity",
-        "status"
-    ];
+export class UsersService extends ServicesPropierties implements IServices<Users, CreateUser, UpdateUser> {
+
     constructor(
         @InjectRepository(Users) private userRepo: Repository<Users>,
         private positionService: PositionsService,
@@ -40,7 +32,16 @@ export class UsersService implements IServices<Users, CreateUser, UpdateUser> {
         private encryptService: EncryptService,
         private identityTypeService: IdentityTypeService,
         private statusService: StatusService,
-    ) { }
+    ) {
+        super('users', [
+            "hierarchy_positions",
+            "hierarchy_departments",
+            "address_parishes",
+            "contact",
+            "identity",
+            "status"
+        ])
+    }
 
 
     findAll(): Promise<HttpResponse<Users[]>> {

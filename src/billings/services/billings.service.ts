@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { CreateBillings, UpdateBillings } from '../entities/api/billings-request.entity';
 import { Billings } from '../entities/database/billings.entity';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -15,19 +15,7 @@ import { ProjectsService } from '../../projects/services/projects.service';
 import { UsersService } from '../../users/services/users.service';
 
 @Injectable()
-export class BillingsService implements IServices<Billings, CreateBillings, UpdateBillings> {
-    table: string = "Billings";
-    relationsTable: string[] = [
-        "billing_cancel",
-        "projects",
-        "billing_concept",
-        "billing_iva",
-        "billing_islr",
-        "billing_retention_iva",
-        "users",
-        "status"
-    ];
-
+export class BillingsService extends ServicesPropierties implements IServices<Billings, CreateBillings, UpdateBillings> {
     constructor(
         @InjectRepository(Billings) private billingRepo: Repository<Billings>,
         private billConceptService: BillingsConceptsService,
@@ -37,7 +25,18 @@ export class BillingsService implements IServices<Billings, CreateBillings, Upda
         private projectService: ProjectsService,
         private userService: UsersService,
         private statusService: StatusService
-    ) { }
+    ) {
+        super('Billings', [
+            "billing_cancel",
+            "projects",
+            "billing_concept",
+            "billing_iva",
+            "billing_islr",
+            "billing_retention_iva",
+            "users",
+            "status"
+        ])
+    }
 
     findAll(): Promise<HttpResponse<Billings[]>> {
         return new Promise<HttpResponse<Billings[]>>(async (resolve, reject) => {

@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { CreateProjectDepartment, UpdateProjectDepartment } from 'src/projects/entities/api/assigned-request.entity';
 import { ProjectsDepartmentsAssigned } from 'src/projects/entities/database/assigned/departments-assigned.entity';
 import { Repository } from 'typeorm';
@@ -11,19 +11,18 @@ import { Messages } from 'src/common/messages';
 import { DepartmentsService } from 'src/users/services/departments/departments.service';
 
 @Injectable()
-export class DepartmentsAssignedService implements IServices<ProjectsDepartmentsAssigned, CreateProjectDepartment, UpdateProjectDepartment> {
-    table: string = 'Departments assigned';
-    relationsTable: string[] = [
-        'department',
-        'project',
-        'user'
-    ];
-
+export class DepartmentsAssignedService extends ServicesPropierties implements IServices<ProjectsDepartmentsAssigned, CreateProjectDepartment, UpdateProjectDepartment> {
     constructor(
         @InjectRepository(ProjectsDepartmentsAssigned) private departmentAssignedRepo: Repository<ProjectsDepartmentsAssigned>,
         private departmentService: DepartmentsService,
         private projectService: ProjectsService,
-        private userService: UsersService) { }
+        private userService: UsersService) {
+        super('Departments assigned', [
+            'department',
+            'project',
+            'user'
+        ])
+    }
 
     findAll(): Promise<HttpResponse<ProjectsDepartmentsAssigned[]>> {
         return new Promise<HttpResponse<ProjectsDepartmentsAssigned[]>>(async (resolve, reject) => {

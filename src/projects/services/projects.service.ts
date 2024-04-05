@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { Projects } from '../entities/database/projects.entity';
 import { CreateProject, UpdateProject } from '../entities/api/projects-request.entity';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -13,25 +13,24 @@ import { StatusService } from 'src/config/services/status/status.service';
 import { Messages } from 'src/common/messages';
 
 @Injectable()
-export class ProjectsService implements IServices<Projects, CreateProject, UpdateProject> {
-    table: string = "Projects";
-    relationsTable: string[] = [
-        'clients',
-        'partner',
-        'quality_partner',
-        'manager',
-        'currency',
-        'company',
-        'status'
-    ];
-
+export class ProjectsService extends ServicesPropierties implements IServices<Projects, CreateProject, UpdateProject> {
     constructor(
         @InjectRepository(Projects) private projectRepo: Repository<Projects>,
         private usersService: UsersService,
         private clientsService: ClientsService,
         private companyService: CompaniesService,
         private currencyService: CurrenciesService,
-        private statusService: StatusService) { }
+        private statusService: StatusService) {
+        super("Projects", [
+            'clients',
+            'partner',
+            'quality_partner',
+            'manager',
+            'currency',
+            'company',
+            'status'
+        ])
+    }
 
     findAll(): Promise<HttpResponse<Projects[]>> {
         return new Promise<HttpResponse<Projects[]>>(async (resolve, reject) => {

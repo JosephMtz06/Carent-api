@@ -2,20 +2,21 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Messages } from 'src/common/messages';
 import HttpResponse from 'src/interfaces/http.interface';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { UsersHierarchyPositions } from 'src/users/entities/database/hierarchies/position-hierarchy.entity';
 import { Repository } from 'typeorm';
 
 @Injectable()
-export class PositionsService implements IServices<UsersHierarchyPositions, undefined, undefined> {
+export class PositionsService extends ServicesPropierties implements IServices<UsersHierarchyPositions, undefined, undefined> {
     table: string = "Users Positions";
-    relationsTable: string[] = [
-        "position_type",
-        "nivel",
-        "status"
-    ];
 
-    constructor(@InjectRepository(UsersHierarchyPositions) private positionRepo: Repository<UsersHierarchyPositions>) { }
+    constructor(@InjectRepository(UsersHierarchyPositions) private positionRepo: Repository<UsersHierarchyPositions>) {
+        super("Users Positions", [
+            "position_type",
+            "nivel",
+            "status"
+        ])
+    }
 
     findAll(): Promise<HttpResponse<UsersHierarchyPositions[]>> {
         return new Promise<HttpResponse<UsersHierarchyPositions[]>>(async (resolve, reject) => {

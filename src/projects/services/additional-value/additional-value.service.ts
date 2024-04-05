@@ -2,7 +2,7 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Messages } from 'src/common/messages';
 import HttpResponse from 'src/interfaces/http.interface';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { CreateAdditionalProjectValue, UpdateAdditionalProjectValue } from 'src/projects/entities/api/additional-request.entity';
 import { ProjectsAdditionalValues } from 'src/projects/entities/database/additionals/adds-value.entity';
 import { Repository } from 'typeorm';
@@ -10,17 +10,16 @@ import { ProjectsService } from '../projects.service';
 import { StatusService } from 'src/config/services/status/status.service';
 
 @Injectable()
-export class AdditionalValueService implements IServices<ProjectsAdditionalValues, CreateAdditionalProjectValue, UpdateAdditionalProjectValue> {
-    table: string = 'Aditionals value project';
-    relationsTable: string[] = [
-        'project',
-        'status'
-    ];
-
+export class AdditionalValueService extends ServicesPropierties implements IServices<ProjectsAdditionalValues, CreateAdditionalProjectValue, UpdateAdditionalProjectValue> {
     constructor(
         @InjectRepository(ProjectsAdditionalValues) private addValuesRepo: Repository<ProjectsAdditionalValues>,
         private projectService: ProjectsService,
-        private statusService: StatusService) { }
+        private statusService: StatusService) {
+        super('Aditionals value project', [
+            'project',
+            'status'
+        ])
+    }
 
     findAll(): Promise<HttpResponse<ProjectsAdditionalValues[]>> {
         return new Promise<HttpResponse<ProjectsAdditionalValues[]>>(async (resolve, reject) => {

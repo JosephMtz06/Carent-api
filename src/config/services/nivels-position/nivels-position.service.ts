@@ -3,15 +3,14 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Messages } from 'src/common/messages';
 import { ControlNivelsPosition } from 'src/config/entities/nivel-position.entity';
 import HttpResponse from 'src/interfaces/http.interface';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { Repository } from 'typeorm';
 
 @Injectable()
-export class NivelsPositionService implements IServices<ControlNivelsPosition, undefined, undefined> {
-    table = 'control_nivels_position'
-    relationsTable: string[] = [];
-
-    constructor(@InjectRepository(ControlNivelsPosition) private nivelRepo: Repository<ControlNivelsPosition>) { }
+export class NivelsPositionService extends ServicesPropierties implements IServices<ControlNivelsPosition, undefined, undefined> {
+    constructor(@InjectRepository(ControlNivelsPosition) private nivelRepo: Repository<ControlNivelsPosition>) {
+        super('control_nivels_position')
+    }
 
     findAll(): Promise<HttpResponse<ControlNivelsPosition[]>> {
         return new Promise<HttpResponse<ControlNivelsPosition[]>>(async (resolve, reject) => {

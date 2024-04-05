@@ -3,15 +3,14 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Messages } from 'src/common/messages';
 import { ControlStatus } from 'src/config/entities/status.entity';
 import HttpResponse from 'src/interfaces/http.interface';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { Repository } from 'typeorm';
 
 @Injectable()
-export class StatusService implements IServices<ControlStatus, undefined, undefined> {
-    table = 'status'
-    relationsTable: string[] = [];
-
-    constructor(@InjectRepository(ControlStatus) private statusRepo: Repository<ControlStatus>) { }
+export class StatusService extends ServicesPropierties implements IServices<ControlStatus, undefined, undefined> {
+    constructor(@InjectRepository(ControlStatus) private statusRepo: Repository<ControlStatus>) {
+        super('status')
+    }
 
     findAll(): Promise<HttpResponse<ControlStatus[]>> {
         return new Promise<HttpResponse<ControlStatus[]>>(async (resolve, reject) => {

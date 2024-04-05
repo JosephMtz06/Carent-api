@@ -2,16 +2,16 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Messages } from 'src/common/messages';
 import HttpResponse from 'src/interfaces/http.interface';
-import IServices from 'src/interfaces/services.interface';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { UsersIdentityType } from 'src/users/entities/database/info-users/identity.entity';
 import { Repository } from 'typeorm';
 
 @Injectable()
-export class IdentityTypeService implements IServices<UsersIdentityType, undefined, undefined> {
-    table: string = 'Users Identity Type';
-    relationsTable: string[] = [];
+export class IdentityTypeService extends ServicesPropierties implements IServices<UsersIdentityType, undefined, undefined> {
 
-    constructor(@InjectRepository(UsersIdentityType) private identityTypeRepo: Repository<UsersIdentityType>) { }
+    constructor(@InjectRepository(UsersIdentityType) private identityTypeRepo: Repository<UsersIdentityType>) {
+        super('Users Identity Type')
+    }
 
     findOne(columnId: number): Promise<HttpResponse<UsersIdentityType>> {
         return new Promise<HttpResponse<UsersIdentityType>>(async (resolve, reject) => {

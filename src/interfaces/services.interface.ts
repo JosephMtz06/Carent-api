@@ -5,7 +5,12 @@ export class ServicesPropierties {
     protected table: string
     protected relationsTable: string[]
 
-    constructor(tableTarget: string, relations: string[]) {
+    /**
+     * Asignacion de propiedades de la Entidad
+     * @param tableTarget Detalla el nombre de la tabla para la informacion de salida
+     * @param relations En un array de strings detalla las relaciones definidas en TypeOrm para su muestra
+     */
+    constructor(tableTarget: string, relations?: string[]) {
         this.table = tableTarget
         this.relationsTable = relations
     }
