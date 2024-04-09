@@ -10,6 +10,7 @@ import { ClientsModule } from './clients/clients.module';
 import { ProjectsModule } from './projects/projects.module';
 import { BillingsModule } from './billings/billings.module';
 import { HoursModule } from './hours/hours.module';
+import { CarentLogsModule } from './carent-logs/carent-logs.module';
 
 @Module({
   imports: [
@@ -24,7 +25,8 @@ import { HoursModule } from './hours/hours.module';
     ClientsModule,
     ProjectsModule,
     BillingsModule,
-    HoursModule],
+    HoursModule,
+    CarentLogsModule],
   controllers: [],
   providers: [],
 })

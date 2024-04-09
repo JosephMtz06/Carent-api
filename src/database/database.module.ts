@@ -6,6 +6,9 @@ import { BillingsConcepts, BillingsConceptsType } from 'src/billings/entities/da
 import { BillingsIslr } from 'src/billings/entities/database/taxes/islr.entity';
 import { BillingsRetentionIva } from 'src/billings/entities/database/taxes/iva-retention.entity';
 import { BillingsIva } from 'src/billings/entities/database/taxes/iva.entity';
+import { LogsActions } from 'src/carent-logs/entities/database/actions/actions.entity';
+import { LogsErrors } from 'src/carent-logs/entities/database/errors/errors.entity';
+import { Logs } from 'src/carent-logs/entities/database/logs.entity';
 import { Clients } from 'src/clients/entities/database/clients.entity';
 import { ClientsCountries } from 'src/clients/entities/database/info-clients/countres.entity';
 import { ClientsSectors } from 'src/clients/entities/database/info-clients/sectors.entity';
@@ -13,6 +16,7 @@ import { ClientsServices } from 'src/clients/entities/database/info-clients/serv
 import { Config } from 'src/config/entities/config.entity';
 import { ControlEncrypts } from 'src/config/entities/encrypt.entity';
 import { ControlNivelsPosition } from 'src/config/entities/nivel-position.entity';
+import { ControlReportsType } from 'src/config/entities/reports-type.entity';
 import { ControlStatus } from 'src/config/entities/status.entity';
 import { LoadAdminHours } from 'src/hours/entities/database/admin-hours/admin-hours.entity';
 import { LoadAdminConcept } from 'src/hours/entities/database/admin-hours/concepts-admin.entity';
@@ -82,7 +86,11 @@ dotenv.config()
                     LoadStatus,
                     LoadAdminConcept,
                     LoadAdminHours,
-                    LoadProjectHours
+                    LoadProjectHours,
+                    ControlReportsType,
+                    LogsErrors,
+                    LogsActions,
+                    Logs
                 ]
             })
         })

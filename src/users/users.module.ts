@@ -30,7 +30,7 @@ import { UsersContact } from './entities/database/info-users/contact.entity';
             UsersHierarchyDepartments,
             UsersHierarchyPositions,
         ]),
-        ControlModule,
+        ControlModule
     ],
     providers: [UsersService, DepartmentsService, PositionsService, AddressService, PositionsTypeService, IdentityTypeService],
     controllers: [UsersController],
