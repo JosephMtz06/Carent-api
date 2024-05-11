@@ -1,9 +1,9 @@
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
-@Entity()
+@Entity({ comment: "Tabla que controla los tipos de estados de carga" })
 export class LoadStatus {
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ comment: "Identificador unico del estado" })
     status_load_id: number
-    @Column({ type: 'text' })
+    @Column({ type: 'text', comment: "Descripcion del estado de carga" })
     status_load_description: string
 }

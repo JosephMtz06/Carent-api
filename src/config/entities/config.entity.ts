@@ -3,13 +3,13 @@ import { IsNotEmpty, IsString } from "class-validator";
 import { ICreateConfig } from "src/interfaces/config.interface";
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
-@Entity()
+@Entity({ comment: "Tabla dedicada a las configuraciones web" })
 export class Config {
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ comment: "Identificador unico de la configuracion" })
     config_id: number;
-    @Column({ type: 'text', unique: true })
+    @Column({ type: 'text', unique: true, comment: "Descripcion del tipo de configuracion" })
     config_description: string;
-    @Column({ type: 'blob' })
+    @Column({ type: 'blob', comment: "Valor de la configuracion, encriptado" })
     config_value: Buffer;
 }
 
