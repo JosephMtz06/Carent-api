@@ -20,7 +20,7 @@ export class Users {
     @Index({ unique: false })
     @Column({ type: 'blob', comment: "Contraseña del usuario" })
     password: Buffer;
-    @Column({ type: 'date', default: () => 'ADDDATE(CURRENT_DATE, INTERVAL 90 DAY)', comment: "Fecha para cambio de contraseña" })
+    @Column({ type: 'date', default: () => 'DATE_ADD(CURRENT_DATE, INTERVAL 90 DAY)', comment: "Fecha para cambio de contraseña" })
     time_change_password: Date;
     @Column({ type: 'varchar', length: 20, comment: "Primer Nombre del usuario" })
     first_name: string;
