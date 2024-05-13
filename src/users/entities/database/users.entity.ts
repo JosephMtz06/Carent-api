@@ -17,6 +17,7 @@ export class Users {
     @Column({ type: 'varchar', length: 6, comment: "Codigo del Usuario. Dato Unico" })
     user_code: string;
     @Exclude()
+    @Index({ unique: false })
     @Column({ type: 'blob', comment: "Contraseña del usuario" })
     password: Buffer;
     @Column({ type: 'date', default: () => 'ADDDATE(CURRENT_DATE, INTERVAL 90 DAY)', comment: "Fecha para cambio de contraseña" })

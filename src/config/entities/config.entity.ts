@@ -1,7 +1,7 @@
 import { PartialType } from "@nestjs/swagger";
 import { IsNotEmpty, IsString } from "class-validator";
 import { ICreateConfig } from "src/interfaces/config.interface";
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity({ comment: "Tabla dedicada a las configuraciones web" })
 export class Config {
@@ -9,6 +9,7 @@ export class Config {
     config_id: number;
     @Column({ type: 'text', unique: true, comment: "Descripcion del tipo de configuracion" })
     config_description: string;
+    @Index({ unique: false })
     @Column({ type: 'blob', comment: "Valor de la configuracion, encriptado" })
     config_value: Buffer;
 }
