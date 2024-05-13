@@ -23,7 +23,7 @@ async function bootstrap() {
 
   //Swagger
   const docu = SwaggerModule.createDocument(api, docs)
-  SwaggerModule.setup(process.env['API_NAME'], api, docu);
+  SwaggerModule.setup(`/${process.env['API_NAME']}`, api, docu);
 
   //Init Validators
   api.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }))
