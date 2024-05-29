@@ -11,5 +11,6 @@ export enum Messages {
     DELETE_ALL_ROWS = 'La tabla seleccionada ha sido vaciada',
     DUPLICATED_ROW = 'Esta fila que se intenta insertar ya existe en la base de datos',
     AUTH_ERROR = 'El usuario o la contraseña son incorrectos',
+    AUTH_UNAUTHORIZED = 'El usuario no tiene permisos de acceso o esta inactivo',
     AUTH_SUCCESS = 'Has ingresado correctamente, bienvenido...'
 }

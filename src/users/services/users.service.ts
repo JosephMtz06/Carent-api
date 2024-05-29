@@ -80,6 +80,7 @@ export class UsersService extends ServicesPropierties implements IServices<Users
                     relations: [
                         "hierarchy_positions",
                         "hierarchy_departments",
+                        "status"
                     ]
                 })
                 if (!user) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST)
