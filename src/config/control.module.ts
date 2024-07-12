@@ -15,6 +15,7 @@ import { NivelsPositionService } from './services/nivels-position/nivels-positio
 import { ReportsService } from './services/reports/reports.service';
 import { ReportsController } from './controllers/reports/reports.controller';
 import { ControlReportsType } from './entities/reports-type.entity';
+import { NivelsPositionController } from './controllers/nivels-position/nivels-position.controller';
 
 @Module({
     imports: [TypeOrmModule.forFeature([
@@ -25,7 +26,7 @@ import { ControlReportsType } from './entities/reports-type.entity';
         ControlReportsType
     ])],
     providers: [EncryptService, ConfigService, StatusService, NivelsPositionService, ReportsService],
-    controllers: [EncryptController, ConfigController, ReportsController],
+    controllers: [EncryptController, ConfigController, ReportsController, NivelsPositionController],
     exports: [StatusService, NivelsPositionService, EncryptService]
 })
 export class ControlModule { }
