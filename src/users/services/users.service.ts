@@ -37,8 +37,11 @@ export class UsersService extends ServicesPropierties implements IServices<Users
             "hierarchy_positions",
             "hierarchy_departments",
             "address_parishes",
+            "address_parishes.address_municipalities",
+            "address_parishes.address_municipalities.address_states",
             "contact",
             "identity",
+            "identity.identity_type",
             "status"
         ])
     }

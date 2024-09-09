@@ -13,6 +13,18 @@ export class IdentityTypeService extends ServicesPropierties implements IService
         super('Users Identity Type')
     }
 
+    findAll(): Promise<HttpResponse<UsersIdentityType[]>> {
+        return new Promise<HttpResponse<UsersIdentityType[]>>(async (resolve, reject) => {
+            try {
+                const identitiesType = await this.identityTypeRepo.find()
+                //Devolvemos
+                resolve({ body: identitiesType, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
     findOne(columnId: number): Promise<HttpResponse<UsersIdentityType>> {
         return new Promise<HttpResponse<UsersIdentityType>>(async (resolve, reject) => {
             try {
