@@ -17,6 +17,8 @@ import { IdentityTypeService } from './services/identity-type/identity-type.serv
 import { UsersContact } from './entities/database/info-users/contact.entity';
 import { UserPositionsController } from './controllers/positions/userPositions.controller';
 import { IdentityTypeController } from './controllers/identity-type/identity-type.controller';
+import { DepartmentsController } from './controllers/departments/departments.controller';
+import { AddressController } from './controllers/address/address.controller';
 
 @Module({
     imports: [
@@ -35,7 +37,7 @@ import { IdentityTypeController } from './controllers/identity-type/identity-typ
         ControlModule
     ],
     providers: [UsersService, DepartmentsService, PositionsService, AddressService, PositionsTypeService, IdentityTypeService],
-    controllers: [UsersController, UserPositionsController, IdentityTypeController],
+    controllers: [UsersController, UserPositionsController, IdentityTypeController, DepartmentsController, AddressController],
     exports: [UsersService, DepartmentsService]
 })
 export class UsersModule { }

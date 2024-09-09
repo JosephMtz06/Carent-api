@@ -10,7 +10,10 @@ import { Repository } from 'typeorm';
 export class AddressService extends ServicesPropierties implements IServices<UsersAddressParishes, undefined, undefined> {
 
     constructor(@InjectRepository(UsersAddressParishes) private addressRepo: Repository<UsersAddressParishes>) {
-        super('Users Address', ['address_municipalities'])
+        super('Users Address', [
+            'address_municipalities',
+            'address_municipalities.address_states'
+        ])
     }
 
     findAll(): Promise<HttpResponse<UsersAddressParishes[]>> {
