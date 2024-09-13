@@ -10,11 +10,12 @@ import { Users } from "src/users/entities/database/users.entity";
 
 //Env
 import * as dotenv from 'dotenv'
+import { UsersService } from "src/users/services/users.service";
 dotenv.config()
 
 @Injectable()
 export class CarentStrategy extends PassportStrategy(Strategy, 'local') {
-    constructor(private authService: AuthService) { super({ usernameField: 'user_code' }) }
+    constructor(private authService: AuthService, private userService: UsersService) { super({ usernameField: 'user_code' }) }
 
     validate(userCode: string, password: string): Promise<HttpResponse<Users>> {
         return new Promise<HttpResponse<Users>>(async (resolve, reject) => {
@@ -28,6 +29,8 @@ export class CarentStrategy extends PassportStrategy(Strategy, 'local') {
                 //Si el usuario esta inactivo o egresado, no se le da acceso
                 if (user.status.status_description.toLowerCase() === inactiveField || user.status.status_description.toLowerCase() == departureField)
                     throw new UnauthorizedException(Messages.AUTH_UNAUTHORIZED)
+                //Actualizamos la fecha de sesion
+                await this.userService.update(user.user_id, { login_date: new Date() })
                 resolve({ body: user, message: Messages.AUTH_SUCCESS })
             } catch (error) {
                 reject(error)

@@ -125,8 +125,13 @@ export class UsersService extends ServicesPropierties implements IServices<Users
                 //Verificamos si el usuario existe
                 const user = (await this.findOne(columnId)).body
                 //Si existe hacemos el merge
+                //Nos aseguramos antes de que password no pueda ser undefined
+                const password = typeof payload.password === 'undefined'
+                    ? { password: user.password }
+                    : { password: Buffer.from(await this.encryptService.encryptData(payload.password), 'base64') }
+                //Una vez nos aseguramos, si hacemos el merge
                 const updateUser = this.userRepo.merge(
-                    user, { ...payload, password: Buffer.from(await this.encryptService.encryptData(payload.password), 'base64') })
+                    user, { ...payload, ...password })
                 //Acomodamos las relaciones
                 updateUser.status = await this.statusInfo(payload.status_id)
                 updateUser.hierarchy_positions = await this.positionInfo(payload.position_id);
