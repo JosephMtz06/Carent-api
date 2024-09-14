@@ -133,10 +133,10 @@ export class UsersService extends ServicesPropierties implements IServices<Users
                 const updateUser = this.userRepo.merge(
                     user, { ...payload, ...password })
                 //Acomodamos las relaciones
-                updateUser.status = await this.statusInfo(payload.status_id)
-                updateUser.hierarchy_positions = await this.positionInfo(payload.position_id);
-                updateUser.hierarchy_departments = await this.departmentInfo(payload.department_id);
-                updateUser.address_parishes = await this.addressInfo(payload.parish_id);
+                if (payload.status_id) updateUser.status = await this.statusInfo(payload.status_id)
+                if (payload.position_id) updateUser.hierarchy_positions = await this.positionInfo(payload.position_id);
+                if (payload.department_id) updateUser.hierarchy_departments = await this.departmentInfo(payload.department_id);
+                if (payload.parish_id) updateUser.address_parishes = await this.addressInfo(payload.parish_id);
                 if (payload.contact) updateUser.contact = this.contactRelation(payload.contact as CreateContactUser, updateUser.user_id)
                 if (payload.identity) updateUser.identity = await this.identityRelation(payload.identity as CreateIdentityUser, updateUser.user_id)
                 //Guardamos

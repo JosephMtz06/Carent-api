@@ -21,6 +21,8 @@ export class ProjectHoursService extends ServicesPropierties implements IService
         super("Project Hours", [
             "users",
             "user_assigned",
+            "user_assigned.department_assigned",
+            "user_assigned.department_assigned.project",
             "status_load"
         ])
     }
