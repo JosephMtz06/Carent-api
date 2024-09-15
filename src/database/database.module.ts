@@ -18,6 +18,13 @@ import { ControlEncrypts } from 'src/config/entities/encrypt.entity';
 import { ControlNivelsPosition } from 'src/config/entities/nivel-position.entity';
 import { ControlReportsType } from 'src/config/entities/reports-type.entity';
 import { ControlStatus } from 'src/config/entities/status.entity';
+import { Evaluations } from 'src/evaluations/entities/database/evaluations.entity';
+import { EvaluationsDetailsUser } from 'src/evaluations/entities/database/info/detail-user.entity';
+import { EvaluationsPeriods } from 'src/evaluations/entities/database/info/evaluations-periods.entity';
+import { EvaluationsPromotions } from 'src/evaluations/entities/database/info/promotions.entity';
+import { EvaluationsQuestions } from 'src/evaluations/entities/database/questions/evaluations-questions.entity';
+import { EvaluationsSectors } from 'src/evaluations/entities/database/questions/evaluations-sectors.entity';
+import { EvaluationsSectorsQuestions } from 'src/evaluations/entities/database/questions/questions-sectors.entity';
 import { LoadAdminHours } from 'src/hours/entities/database/admin-hours/admin-hours.entity';
 import { LoadAdminConcept } from 'src/hours/entities/database/admin-hours/concepts-admin.entity';
 import { LoadProjectHours } from 'src/hours/entities/database/projects-hours/project-hours.entity';
@@ -90,7 +97,14 @@ dotenv.config()
                     ControlReportsType,
                     LogsErrors,
                     LogsActions,
-                    Logs
+                    Logs,
+                    EvaluationsPeriods,
+                    EvaluationsDetailsUser,
+                    Evaluations,
+                    EvaluationsPromotions,
+                    EvaluationsQuestions,
+                    EvaluationsSectors,
+                    EvaluationsSectorsQuestions
                 ]
             })
         })
