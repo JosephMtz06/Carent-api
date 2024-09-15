@@ -9,6 +9,8 @@ import { EvaluationsPromotions } from './entities/database/info/promotions.entit
 import { EvaluationsQuestions } from './entities/database/questions/evaluations-questions.entity';
 import { EvaluationsSectors } from './entities/database/questions/evaluations-sectors.entity';
 import { EvaluationsSectorsQuestions } from './entities/database/questions/questions-sectors.entity';
+import { EvaluationsPeriodsService } from './services/evaluations-periods/evaluations-periods.service';
+import { EvaluationsPeriodsController } from './controllers/evaluations-periods/evaluations-periods.controller';
 
 @Module({
     imports: [
@@ -23,6 +25,8 @@ import { EvaluationsSectorsQuestions } from './entities/database/questions/quest
         ]),
         ControlModule,
         UsersModule
-    ]
+    ],
+    providers: [EvaluationsPeriodsService],
+    controllers: [EvaluationsPeriodsController]
 })
 export class EvaluationsModule { }
