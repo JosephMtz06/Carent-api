@@ -14,7 +14,7 @@ export class EvaluationsSectorsQuestions {
     //Questions
     @ManyToOne(() => EvaluationsQuestions)
     @JoinColumn({ name: 'question_id', referencedColumnName: 'question_id', foreignKeyConstraintName: 'FK_question_rel_id' })
-    questions: UsersHierarchyDepartments
+    questions: EvaluationsQuestions
     //Sectors
     @ManyToOne(() => EvaluationsSectors)
     @JoinColumn({ name: 'evaluation_sector_id', referencedColumnName: 'evaluation_sector_id', foreignKeyConstraintName: 'FK_sectors_relation_id' })
