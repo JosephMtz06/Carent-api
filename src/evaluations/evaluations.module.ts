@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { EvaluationsPeriods } from './entities/database/info/evaluations-periods.entity';
 import { ControlModule } from 'src/config/control.module';
-import { UsersModule } from 'src/users/users.module';
+import { UsersModule } from '../users/users.module';
 import { Evaluations } from './entities/database/evaluations.entity';
 import { EvaluationsDetailsUser } from './entities/database/info/detail-user.entity';
 import { EvaluationsPromotions } from './entities/database/info/promotions.entity';
@@ -11,6 +11,12 @@ import { EvaluationsSectors } from './entities/database/questions/evaluations-se
 import { EvaluationsSectorsQuestions } from './entities/database/questions/questions-sectors.entity';
 import { EvaluationsPeriodsService } from './services/evaluations-periods/evaluations-periods.service';
 import { EvaluationsPeriodsController } from './controllers/evaluations-periods/evaluations-periods.controller';
+import { EvaluationsService } from './services/evaluations.service';
+import { EvaluationsPromotionsService } from './services/evaluations-promotions/evaluations-promotions.service';
+import { EvaluationsQuestionsSectorsService } from './services/evaluations-questions-sectors/evaluations-questions-sectors.service';
+import { EvaluationsController } from './controllers/evaluations.controller';
+import { EvaluationsQuestionsSectorsController } from './controllers/evaluations-questions-sectors/evaluations-questions-sectors.controller';
+import { EvaluationsPromotionsController } from './controllers/evaluations-promotions/evaluations-promotions.controller';
 
 @Module({
     imports: [
@@ -26,7 +32,7 @@ import { EvaluationsPeriodsController } from './controllers/evaluations-periods/
         ControlModule,
         UsersModule
     ],
-    providers: [EvaluationsPeriodsService],
-    controllers: [EvaluationsPeriodsController]
+    providers: [EvaluationsPeriodsService, EvaluationsService, EvaluationsPromotionsService, EvaluationsQuestionsSectorsService],
+    controllers: [EvaluationsPeriodsController, EvaluationsController, EvaluationsQuestionsSectorsController, EvaluationsPromotionsController]
 })
 export class EvaluationsModule { }

@@ -38,6 +38,6 @@ import { AddressController } from './controllers/address/address.controller';
     ],
     providers: [UsersService, DepartmentsService, PositionsService, AddressService, PositionsTypeService, IdentityTypeService],
     controllers: [UsersController, UserPositionsController, IdentityTypeController, DepartmentsController, AddressController],
-    exports: [UsersService, DepartmentsService]
+    exports: [UsersService, DepartmentsService, PositionsService]
 })
 export class UsersModule { }

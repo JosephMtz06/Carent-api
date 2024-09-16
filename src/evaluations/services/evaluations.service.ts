@@ -1,0 +1,103 @@
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
+import { Evaluations } from '../entities/database/evaluations.entity';
+import { CreateEvaluations, CreateEvaluationsDetails, UpdateEvaluations } from '../entities/api/evaluation-request.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { UsersService } from '../../users/services/users.service';
+import HttpResponse from 'src/interfaces/http.interface';
+import { Messages } from 'src/common/messages';
+import { EvaluationsDetailsUser } from '../entities/database/info/detail-user.entity';
+import { Users } from '../../users/entities/database/users.entity';
+
+@Injectable()
+export class EvaluationsService extends ServicesPropierties implements IServices<Evaluations, CreateEvaluations, UpdateEvaluations> {
+    constructor(
+        @InjectRepository(Evaluations) private evaluationsRepo: Repository<Evaluations>,
+        private userService: UsersService
+    ) {
+        super("Evaluations", [
+            'details',
+            'user_evaluated',
+            'user_evaluator'
+        ])
+    }
+
+    findAll(): Promise<HttpResponse<Evaluations[]>> {
+        return new Promise<HttpResponse<Evaluations[]>>(async (resolve, reject) => {
+            try {
+                const evaluations = await this.evaluationsRepo.find({
+                    relations: this.relationsTable
+                })
+                //Si no hay errores resolvemos
+                resolve({ body: evaluations, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    findOne(columnId: number): Promise<HttpResponse<Evaluations>> {
+        return new Promise<HttpResponse<Evaluations>>(async (resolve, reject) => {
+            try {
+                const evaluation = await this.evaluationsRepo.findOne({
+                    where: { 'evaluation_id': columnId },
+                    relations: this.relationsTable
+                })
+                //Revisamos si existe
+                if (!evaluation) throw new HttpException(Messages.NOT_FOUND_ROW, HttpStatus.BAD_REQUEST);
+                resolve({ body: evaluation, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    create(payload: CreateEvaluations): Promise<HttpResponse<Evaluations>> {
+        return new Promise<HttpResponse<Evaluations>>(async (resolve, reject) => {
+            try {
+                const createEvaluation = this.evaluationsRepo.create(payload)
+                //Acomodamos las relaciones
+                createEvaluation.details = this.detailsRelations(payload.details)
+                createEvaluation.user_evaluated = await this.userRelations(payload.evaluated_id)
+                createEvaluation.user_evaluator = await this.userRelations(payload.evaluator_id)
+                //Guardamos
+                this.evaluationsRepo.save(createEvaluation)
+                resolve({ message: Messages.CREATED_ROW })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    update(columnId: number, payload: UpdateEvaluations): Promise<HttpResponse<Evaluations>> {
+        return new Promise<HttpResponse<Evaluations>>(async (resolve, reject) => {
+            try {
+                //Revisamos si existe
+                const evaluation = (await this.findOne(columnId)).body
+                //Si existe acomodamos el update
+                const updateEvaluation = this.evaluationsRepo.merge(evaluation, payload)
+                //Acomodamos las relaciones
+                if (payload.details) updateEvaluation.details = this.detailsRelations(payload.details as CreateEvaluationsDetails, updateEvaluation.details.evaluation_detail_id);
+                if (payload.evaluated_id) updateEvaluation.user_evaluated = await this.userRelations(payload.evaluated_id);
+                if (payload.evaluator_id) updateEvaluation.user_evaluator = await this.userRelations(payload.evaluator_id);
+                //Guardamos
+                this.evaluationsRepo.save(updateEvaluation)
+                resolve({ message: Messages.UPDATE_ROW })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
+    private detailsRelations(detailsInfo: CreateEvaluationsDetails, detailId: number = null): EvaluationsDetailsUser {
+        return {
+            ...detailsInfo,
+            evaluation_detail_id: detailId
+        }
+    }
+
+    private async userRelations(userId: number): Promise<Users> {
+        return (await this.userService.findOne(userId)).body
+    }
+}
