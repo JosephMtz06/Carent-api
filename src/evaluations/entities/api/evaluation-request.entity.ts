@@ -1,7 +1,7 @@
 import { OmitType, PartialType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsDateString, IsNotEmpty, IsNotEmptyObject, IsNumber, IsOptional, IsString, ValidateNested } from "class-validator";
-import { ICreateEvaluations, ICreateEvaluationsDetails } from "src/interfaces/evaluations.interface";
+import { ICreateEvaluations, ICreateEvaluationsDetails, ICreateEvaluationsProjects } from "src/interfaces/evaluations.interface";
 import { CreateUser } from "src/users/entities/api/users-request.entity";
 
 export class CreateEvaluationsDetails implements ICreateEvaluationsDetails {
@@ -40,6 +40,10 @@ export class CreateEvaluations implements ICreateEvaluations {
     @IsNotEmpty()
     @IsNumber()
     evaluator_id: number;
+    @IsOptional()
+    @IsNotEmpty()
+    @IsNumber()
+    project_id: number;
     @IsNotEmptyObject()
     @IsNotEmpty()
     @ValidateNested()

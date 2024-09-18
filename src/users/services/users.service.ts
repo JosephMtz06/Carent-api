@@ -83,6 +83,7 @@ export class UsersService extends ServicesPropierties implements IServices<Users
                     relations: [
                         "hierarchy_positions",
                         "hierarchy_departments",
+                        "hierarchy_positions.position_type",
                         "status"
                     ]
                 })

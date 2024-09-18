@@ -21,6 +21,7 @@ import { ControlStatus } from 'src/config/entities/status.entity';
 import { Evaluations } from 'src/evaluations/entities/database/evaluations.entity';
 import { EvaluationsDetailsUser } from 'src/evaluations/entities/database/info/detail-user.entity';
 import { EvaluationsPeriods } from 'src/evaluations/entities/database/info/evaluations-periods.entity';
+import { EvaluationsProjects } from 'src/evaluations/entities/database/info/evaluations-projects.entity';
 import { EvaluationsPromotions } from 'src/evaluations/entities/database/info/promotions.entity';
 import { EvaluationsQuestions } from 'src/evaluations/entities/database/questions/evaluations-questions.entity';
 import { EvaluationsSectors } from 'src/evaluations/entities/database/questions/evaluations-sectors.entity';
@@ -104,7 +105,8 @@ dotenv.config()
                     EvaluationsPromotions,
                     EvaluationsQuestions,
                     EvaluationsSectors,
-                    EvaluationsSectorsQuestions
+                    EvaluationsSectorsQuestions,
+                    EvaluationsProjects
                 ]
             })
         })

@@ -22,7 +22,9 @@ export class ProjectHoursService extends ServicesPropierties implements IService
             "users",
             "user_assigned",
             "user_assigned.department_assigned",
+            "user_assigned.department_assigned.department",
             "user_assigned.department_assigned.project",
+            "user_assigned.department_assigned.user",
             "status_load"
         ])
     }

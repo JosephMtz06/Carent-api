@@ -17,6 +17,10 @@ import { EvaluationsQuestionsSectorsService } from './services/evaluations-quest
 import { EvaluationsController } from './controllers/evaluations.controller';
 import { EvaluationsQuestionsSectorsController } from './controllers/evaluations-questions-sectors/evaluations-questions-sectors.controller';
 import { EvaluationsPromotionsController } from './controllers/evaluations-promotions/evaluations-promotions.controller';
+import { ProjectsModule } from '../projects/projects.module';
+import { EvaluationsProjects } from './entities/database/info/evaluations-projects.entity';
+import { EvaluationsProjectsService } from './services/evaluations-projects/evaluations-projects.service';
+import { EvaluationsProjectsController } from './controllers/evaluations-projects/evaluations-projects.controller';
 
 @Module({
     imports: [
@@ -27,12 +31,14 @@ import { EvaluationsPromotionsController } from './controllers/evaluations-promo
             EvaluationsPromotions,
             EvaluationsQuestions,
             EvaluationsSectors,
-            EvaluationsSectorsQuestions
+            EvaluationsSectorsQuestions,
+            EvaluationsProjects
         ]),
         ControlModule,
-        UsersModule
+        UsersModule,
+        ProjectsModule
     ],
-    providers: [EvaluationsPeriodsService, EvaluationsService, EvaluationsPromotionsService, EvaluationsQuestionsSectorsService],
-    controllers: [EvaluationsPeriodsController, EvaluationsController, EvaluationsQuestionsSectorsController, EvaluationsPromotionsController]
+    providers: [EvaluationsPeriodsService, EvaluationsService, EvaluationsPromotionsService, EvaluationsQuestionsSectorsService, EvaluationsProjectsService],
+    controllers: [EvaluationsPeriodsController, EvaluationsController, EvaluationsQuestionsSectorsController, EvaluationsPromotionsController, EvaluationsProjectsController]
 })
 export class EvaluationsModule { }

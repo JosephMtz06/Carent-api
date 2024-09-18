@@ -9,12 +9,14 @@ import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
 import { EvaluationsDetailsUser } from '../entities/database/info/detail-user.entity';
 import { Users } from '../../users/entities/database/users.entity';
+import { EvaluationsProjectsService } from './evaluations-projects/evaluations-projects.service';
 
 @Injectable()
 export class EvaluationsService extends ServicesPropierties implements IServices<Evaluations, CreateEvaluations, UpdateEvaluations> {
     constructor(
         @InjectRepository(Evaluations) private evaluationsRepo: Repository<Evaluations>,
-        private userService: UsersService
+        private userService: UsersService,
+        private evalProjService: EvaluationsProjectsService
     ) {
         super("Evaluations", [
             'details',
@@ -62,7 +64,12 @@ export class EvaluationsService extends ServicesPropierties implements IServices
                 createEvaluation.user_evaluated = await this.userRelations(payload.evaluated_id)
                 createEvaluation.user_evaluator = await this.userRelations(payload.evaluator_id)
                 //Guardamos
-                this.evaluationsRepo.save(createEvaluation)
+                const saveEval = await this.evaluationsRepo.save(createEvaluation)
+                //Enviamos la relacion del projecto, si existe
+                if (payload.project_id) await this.evalProjService.create({
+                    project_id: payload.project_id,
+                    evaluation_id: saveEval.evaluation_id
+                })
                 resolve({ message: Messages.CREATED_ROW })
             } catch (error) {
                 reject(error)

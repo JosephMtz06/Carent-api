@@ -31,3 +31,8 @@ export interface ICreateEvaluationsPromotions {
     user_evaluated_id: number,
     approved_by_id: number
 }
+
+export interface ICreateEvaluationsProjects {
+    project_id: number,
+    evaluation_id: number
+}
