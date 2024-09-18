@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { EvaluationsProjects } from 'src/evaluations/entities/database/info/evaluations-projects.entity';
 import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
@@ -14,7 +14,7 @@ export class EvaluationsProjectsService extends ServicesPropierties implements I
     constructor(
         @InjectRepository(EvaluationsProjects) private evalProjRepo: Repository<EvaluationsProjects>,
         private projectService: ProjectsService,
-        private evaluationsService: EvaluationsService
+        @Inject(forwardRef(() => EvaluationsService)) private evaluationsService: EvaluationsService
     ) {
         super("Evaluations Projects", [
             'evaluations',

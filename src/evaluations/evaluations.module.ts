@@ -39,6 +39,7 @@ import { EvaluationsProjectsController } from './controllers/evaluations-project
         ProjectsModule
     ],
     providers: [EvaluationsPeriodsService, EvaluationsService, EvaluationsPromotionsService, EvaluationsQuestionsSectorsService, EvaluationsProjectsService],
-    controllers: [EvaluationsPeriodsController, EvaluationsController, EvaluationsQuestionsSectorsController, EvaluationsPromotionsController, EvaluationsProjectsController]
+    controllers: [EvaluationsPeriodsController, EvaluationsController, EvaluationsQuestionsSectorsController, EvaluationsPromotionsController, EvaluationsProjectsController],
+    exports: [EvaluationsProjectsService, EvaluationsService]
 })
 export class EvaluationsModule { }
