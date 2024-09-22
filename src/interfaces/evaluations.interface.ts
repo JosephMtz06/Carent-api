@@ -1,10 +1,7 @@
 export interface ICreateEvaluationsDetails {
     detail_section_1: string,
     detail_section_2: string,
-    detail_section_3: string,
-    detail_section_4: string,
-    detail_section_5: string,
-    detail_section_6: string,
+    detail_section_3: string
 }
 
 export interface ICreateEvaluations {

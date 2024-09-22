@@ -15,6 +15,7 @@ import { EvaluationsProjectsService } from './evaluations-projects/evaluations-p
 export class EvaluationsService extends ServicesPropierties implements IServices<Evaluations, CreateEvaluations, UpdateEvaluations> {
     constructor(
         @InjectRepository(Evaluations) private evaluationsRepo: Repository<Evaluations>,
+        @InjectRepository(EvaluationsDetailsUser) private detailsRepo: Repository<EvaluationsDetailsUser>,
         private userService: UsersService,
         @Inject(forwardRef(() => EvaluationsProjectsService)) private evalProjService: EvaluationsProjectsService
     ) {
@@ -60,9 +61,8 @@ export class EvaluationsService extends ServicesPropierties implements IServices
             try {
                 const createEvaluation = this.evaluationsRepo.create(payload)
                 //Acomodamos las relaciones
-                createEvaluation.details = this.detailsRelations(payload.details)
+                createEvaluation.details = await this.detailsRepo.save(payload.details)
                 createEvaluation.user_evaluated = await this.userRelations(payload.evaluated_id)
-                createEvaluation.user_evaluator = await this.userRelations(payload.evaluator_id)
                 //Guardamos
                 const saveEval = await this.evaluationsRepo.save(createEvaluation)
                 //Enviamos la relacion del projecto, si existe
@@ -85,7 +85,10 @@ export class EvaluationsService extends ServicesPropierties implements IServices
                 //Si existe acomodamos el update
                 const updateEvaluation = this.evaluationsRepo.merge(evaluation, payload)
                 //Acomodamos las relaciones
-                if (payload.details) updateEvaluation.details = this.detailsRelations(payload.details as CreateEvaluationsDetails, updateEvaluation.details.evaluation_detail_id);
+                if (payload.details) updateEvaluation.details = await this.detailsRepo.save({
+                    ...evaluation.details,
+                    ...payload.details
+                });
                 if (payload.evaluated_id) updateEvaluation.user_evaluated = await this.userRelations(payload.evaluated_id);
                 if (payload.evaluator_id) updateEvaluation.user_evaluator = await this.userRelations(payload.evaluator_id);
                 //Guardamos

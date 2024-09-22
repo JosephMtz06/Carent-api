@@ -11,18 +11,10 @@ export class CreateEvaluationsDetails implements ICreateEvaluationsDetails {
     @IsNotEmpty()
     @IsString()
     detail_section_2: string;
+    @IsOptional()
     @IsNotEmpty()
     @IsString()
     detail_section_3: string;
-    @IsNotEmpty()
-    @IsString()
-    detail_section_4: string;
-    @IsNotEmpty()
-    @IsString()
-    detail_section_5: string;
-    @IsNotEmpty()
-    @IsString()
-    detail_section_6: string;
 }
 
 export class CreateEvaluations implements ICreateEvaluations {
@@ -37,6 +29,7 @@ export class CreateEvaluations implements ICreateEvaluations {
     @IsNotEmpty()
     @IsNumber()
     evaluated_id: number;
+    @IsOptional()
     @IsNotEmpty()
     @IsNumber()
     evaluator_id: number;
