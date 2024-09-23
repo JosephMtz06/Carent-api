@@ -20,7 +20,8 @@ export class EvaluationsProjectsService extends ServicesPropierties implements I
             'evaluations',
             'projects',
             'evaluations.user_evaluated',
-            'evaluations.user_evaluator'
+            'evaluations.user_evaluator',
+            'evaluations.details'
         ])
     }
 
