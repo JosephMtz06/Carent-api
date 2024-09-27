@@ -19,7 +19,11 @@ export class EvaluationsProjectsService extends ServicesPropierties implements I
         super("Evaluations Projects", [
             'evaluations',
             'projects',
+            'projects.clients',
             'evaluations.user_evaluated',
+            'evaluations.user_evaluated.hierarchy_positions',
+            'evaluations.user_evaluated.hierarchy_departments',
+            'evaluations.user_evaluated.hierarchy_positions.position_type',
             'evaluations.user_evaluator',
             'evaluations.details'
         ])

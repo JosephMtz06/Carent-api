@@ -16,15 +16,17 @@ export class CreateEvaluationsPromotions implements ICreateEvaluationsPromotions
     @IsNotEmpty()
     @IsNumber()
     position_propouse_id: number;
+    @IsOptional()
     @IsNotEmpty()
     @IsNumber()
-    position_approved_id: number;
+    position_approved_id?: number;
     @IsNotEmpty()
     @IsNumber()
     user_evaluated_id: number;
+    @IsOptional()
     @IsNotEmpty()
     @IsNumber()
-    approved_by_id: number;
+    approved_by_id?: number;
 }
 
 export class UpdateEvaluationsPromotions extends PartialType(CreateEvaluationsPromotions) { }

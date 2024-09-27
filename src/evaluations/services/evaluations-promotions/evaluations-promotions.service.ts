@@ -64,8 +64,8 @@ export class EvaluationsPromotionsService extends ServicesPropierties implements
                 //Acomodamos las relaciones
                 createPromotions.evaluations = (await this.evaluationsServices.findOne(payload.evaluation_id)).body
                 createPromotions.position_propouse = (await this.positionServices.findOne(payload.position_propouse_id)).body
-                createPromotions.position_approved = (await this.positionServices.findOne(payload.position_approved_id)).body
-                createPromotions.user_approved = (await this.userServices.findOne(payload.approved_by_id)).body
+                if (payload.position_approved_id) createPromotions.position_approved = (await this.positionServices.findOne(payload.position_approved_id)).body
+                if (payload.approved_by_id) createPromotions.user_approved = (await this.userServices.findOne(payload.approved_by_id)).body
                 createPromotions.user_evaluated = (await this.userServices.findOne(payload.user_evaluated_id)).body
                 //Guardamos
                 this.promotionsRepo.save(createPromotions)

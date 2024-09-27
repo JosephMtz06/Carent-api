@@ -24,9 +24,9 @@ export interface ICreateEvaluationsPromotions {
     memorandum?: Buffer,
     evaluation_id: number,
     position_propouse_id: number,
-    position_approved_id: number,
+    position_approved_id?: number,
     user_evaluated_id: number,
-    approved_by_id: number
+    approved_by_id?: number
 }
 
 export interface ICreateEvaluationsProjects {

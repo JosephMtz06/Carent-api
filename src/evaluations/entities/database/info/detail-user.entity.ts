@@ -8,6 +8,4 @@ export class EvaluationsDetailsUser {
     detail_section_1: string
     @Column({ type: 'longtext', comment: 'Respuestas de aspecto general' })
     detail_section_2: string
-    @Column({ type: 'longtext', comment: 'Comentarios del evaluador' })
-    detail_section_3: string
 }

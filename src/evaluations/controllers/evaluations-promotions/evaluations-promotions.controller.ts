@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, UseGuards } from '@nestjs/common';
 import { AdminKeyGuard } from 'src/auth/guards/admin-key/admin-key.guard';
 import { ApiKeyGuard } from 'src/auth/guards/api-key/api-key.guard';
 import { CreateEvaluationsPromotions, UpdateEvaluationsPromotions } from 'src/evaluations/entities/api/evaluations-promotions-request.entity';
@@ -21,7 +21,7 @@ export class EvaluationsPromotionsController {
     }
 
     @UseGuards(AdminKeyGuard)
-    @Post('update/:id')
+    @Put('update/:id')
     modify(@Param('id', ParseIntPipe) columnId: number, @Body() payload: UpdateEvaluationsPromotions) {
         return this.evalPromoServices.update(columnId, payload)
     }
