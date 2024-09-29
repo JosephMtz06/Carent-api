@@ -21,7 +21,7 @@ export class Billings {
     control_number?: string
     @Column({ type: 'text', nullable: true, comment: "Observaciones al momento de facturar" })
     billing_observations?: string
-    @Column({ type: 'date', default: () => 'CURRENT_DATE', comment: "Fecha de registro de la factura" })
+    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha de registro de la factura" })
     billing_date?: Date
     @Column({ type: 'date', nullable: true, comment: "Fecha de pago de la factura" })
     payment_date?: Date

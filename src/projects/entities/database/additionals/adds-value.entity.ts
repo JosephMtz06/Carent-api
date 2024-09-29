@@ -8,7 +8,7 @@ export class ProjectsAdditionalValues {
     pa_value_id: number
     @Column({ type: 'decimal', precision: 25, scale: 2, comment: "Monto adicional" })
     additional_project_value: number
-    @Column({ type: 'date', default: () => 'CURRENT_DATE', comment: "Fecha de registro del monto adicional" })
+    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha de registro del monto adicional" })
     register_date?: Date
     //FK Projects
     @ManyToOne(() => Projects)

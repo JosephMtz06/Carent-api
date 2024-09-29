@@ -6,9 +6,9 @@ import { Users } from "../../../users/entities/database/users.entity";
 export class Evaluations {
     @PrimaryGeneratedColumn({ comment: 'Identificador inicial de la evaluacion' })
     evaluation_id: number
-    @Column({ type: 'date', default: () => 'CURRENT_DATE', comment: "Fecha donde se evaluo al usuario" })
+    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha donde se evaluo al usuario" })
     evaluation_date?: Date
-    @Column({ type: 'date', default: () => 'CURRENT_DATE', comment: "Fecha donde se auto-evaluo al usuario" })
+    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha donde se auto-evaluo al usuario" })
     evaluation_au_date?: Date
     //Evaluacion Details FK
     @ManyToOne(() => EvaluationsDetailsUser)

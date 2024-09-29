@@ -7,7 +7,7 @@ import { Users } from "../../../../users/entities/database/users.entity";
 export class EvaluationsPromotions {
     @PrimaryGeneratedColumn({ comment: 'Identificador unico de la promocion' })
     evaluation_promotion_id: number
-    @Column({ type: 'date', default: () => 'CURRENT_DATE', comment: "Fecha propuesta" })
+    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha propuesta" })
     promotion_date?: Date
     @Column({ type: 'longblob', comment: "Memorandun con la promocion" })
     memorandum: Buffer;

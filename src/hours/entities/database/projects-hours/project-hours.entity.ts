@@ -7,7 +7,7 @@ import { LoadStatus } from "../status-load.entity";
 export class LoadProjectHours {
     @PrimaryGeneratedColumn({ comment: "Identificador unico de la carga a proyecto" })
     project_hour_id: number
-    @Column({ type: 'date', default: () => 'CURRENT_DATE', comment: "Fecha de registro de la carga a proyecto" })
+    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha de registro de la carga a proyecto" })
     register_date?: Date
     @Column({ type: 'decimal', precision: 3, scale: 1, comment: "Cantidad de horas registradas a proyecto" })
     register_hour: number

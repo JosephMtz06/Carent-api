@@ -7,7 +7,7 @@ import { LoadStatus } from "../status-load.entity";
 export class LoadAdminHours {
     @PrimaryGeneratedColumn({ comment: "Identificador unico de las horas administrativas" })
     admin_hour_id: number
-    @Column({ type: 'date', default: () => 'CURRENT_DATE', comment: "Fecha de registro de la hora administrativa" })
+    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha de registro de la hora administrativa" })
     register_date?: Date
     @Column({ type: 'decimal', precision: 3, scale: 1, comment: "Cantidad de horas registradas" })
     register_hour: number
