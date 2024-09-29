@@ -50,7 +50,7 @@ export class Users {
     departure_date?: Date;
     @Column({ type: 'date', nullable: true, comment: "Fecha de ultimo inicio de sesión" })
     login_date: Date;
-    @Column({ type: 'tinyint', default: 0, comment: "Define si el usuario en cuestión es Admin" })
+    @Column({ type: 'tinyint', default: 0, nullable: true, comment: "Define si el usuario en cuestión es Admin" })
     is_admin: number;
     //FK Status ID
     @ManyToOne(() => ControlStatus)
