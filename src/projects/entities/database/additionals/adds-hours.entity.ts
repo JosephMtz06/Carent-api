@@ -8,7 +8,7 @@ export class ProjectsAdditionalHours {
     pa_hours_id: number
     @Column({ type: 'int', comment: "Hora adicional" })
     additional_hour: number
-    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha de registro de la hora adicional" })
+    @Column({ type: 'date', default: () => '', comment: "Fecha de registro de la hora adicional" })
     register_date?: Date
     //FK Department Assigned
     @ManyToOne(() => ProjectsDepartmentsAssigned)

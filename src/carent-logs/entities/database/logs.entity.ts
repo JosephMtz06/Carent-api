@@ -16,7 +16,7 @@ export class Logs {
     old_value?: string
     @Column({ type: 'text', comment: "Nuevo valor" })
     new_value: string
-    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha de registro" })
+    @Column({ type: 'date', default: () => '', comment: "Fecha de registro" })
     register_date?: Date
     //FK Action
     @ManyToOne(() => LogsActions)

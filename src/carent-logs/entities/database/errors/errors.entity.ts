@@ -8,6 +8,6 @@ export class LogsErrors {
     affected_object: string
     @Column({ type: 'longtext', comment: "Mensaje de error (Puede ser un JSON)" })
     error_message: string
-    @Column({ type: 'date', default: () => 'NULL', comment: "Fecha que se registró el error" })
+    @Column({ type: 'date', default: () => '', comment: "Fecha que se registró el error" })
     error_date: Date
 }
