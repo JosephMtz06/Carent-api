@@ -9,7 +9,7 @@ export class LoadProjectHours {
     project_hour_id: number
     @Column({ type: 'date', nullable: true, comment: "Fecha de registro de la carga a proyecto" })
     register_date?: Date
-    @Column({ type: 'decimal', precision: 3, scale: 1, comment: "Cantidad de horas registradas a proyecto" })
+    @Column({ type: 'decimal', precision: 5, scale: 1, comment: "Cantidad de horas registradas a proyecto" })
     register_hour: number
     @Column({ type: 'longtext', nullable: true, comment: "Descripcion de lo realizado en la carga" })
     project_load_observation: string

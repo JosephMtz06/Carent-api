@@ -9,7 +9,7 @@ export class LoadAdminHours {
     admin_hour_id: number
     @Column({ type: 'date', nullable: true, comment: "Fecha de registro de la hora administrativa" })
     register_date?: Date
-    @Column({ type: 'decimal', precision: 3, scale: 1, comment: "Cantidad de horas registradas" })
+    @Column({ type: 'decimal', precision: 5, scale: 1, comment: "Cantidad de horas registradas" })
     register_hour: number
     @Column({ type: 'longtext', nullable: true, comment: "Descripcion de lo realizado" })
     admin_load_observation: string
