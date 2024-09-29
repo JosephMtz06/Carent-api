@@ -7,10 +7,10 @@ import { Column, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
 export class Config {
     @PrimaryGeneratedColumn({ comment: "Identificador unico de la configuracion" })
     config_id: number;
-    @Column({ type: 'text', unique: true, comment: "Descripcion del tipo de configuracion", length: 255 })
+    @Column({ type: 'text', unique: true, comment: "Descripcion del tipo de configuracion" })
     config_description: string;
     @Index({ unique: false })
-    @Column({ type: 'blob', comment: "Valor de la configuracion, encriptado", length: 255 })
+    @Column({ type: 'blob', comment: "Valor de la configuracion, encriptado" })
     config_value: Buffer;
 }
 

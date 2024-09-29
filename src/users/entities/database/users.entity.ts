@@ -18,7 +18,7 @@ export class Users {
     user_code: string;
     @Exclude()
     @Index({ unique: false })
-    @Column({ type: 'blob', comment: "Contraseña del usuario", length: 255 })
+    @Column({ type: 'blob', comment: "Contraseña del usuario" })
     password: Buffer;
     @Column({ type: 'date', nullable: true, comment: "Fecha para cambio de contraseña" })
     time_change_password: Date;
