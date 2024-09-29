@@ -8,6 +8,7 @@ import { ActionsService } from './actions/actions.service';
 import { UsersService } from 'src/users/services/users.service';
 import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class LogsService extends ServicesPropierties implements IServices<Logs, CreateLog, undefined> {
@@ -29,6 +30,8 @@ export class LogsService extends ServicesPropierties implements IServices<Logs, 
                 //Acomodamos las relaciones
                 createLog.log_action = (await this.logActionService.findOne(payload.action_id)).body
                 createLog.users = (await this.userService.findOne(payload.user_id)).body
+                //Fecha por defecto
+                if (!payload.register_date) createLog.register_date = dateDefault()
                 //Devolvemos
                 this.logRepo.save(createLog)
                 resolve({ message: Messages.CREATED_ROW })

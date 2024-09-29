@@ -9,6 +9,7 @@ import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DepartmentsAssignedService } from '../departments-assigned/departments-assigned.service';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class AdditionalHoursService implements IServices<ProjectsAdditionalHours, CreateAdditionalProjectHours, UpdateAdditionalProjectHours> {
@@ -58,6 +59,8 @@ export class AdditionalHoursService implements IServices<ProjectsAdditionalHours
                 //Relaciones
                 createAdditionalHour.department_assigned = (await this.deparAssignedService.findOne(payload.department_assigned_id)).body
                 createAdditionalHour.status = (await this.statusService.findOne(payload.status_id)).body
+                //Fecha por defecto
+                if (!payload.register_date) createAdditionalHour.register_date = dateDefault()
                 //Guardamos
                 this.addHoursRepo.save(createAdditionalHour)
                 resolve({ message: Messages.CREATED_ROW })

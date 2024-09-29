@@ -13,6 +13,7 @@ import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
 import { ProjectsService } from '../../projects/services/projects.service';
 import { UsersService } from '../../users/services/users.service';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class BillingsService extends ServicesPropierties implements IServices<Billings, CreateBillings, UpdateBillings> {
@@ -81,6 +82,8 @@ export class BillingsService extends ServicesPropierties implements IServices<Bi
                 createBilling.billing_concept = (await this.billConceptService.findOne(payload.bill_concept_id)).body
                 createBilling.users = (await this.userService.findOne(payload.biller_id)).body
                 createBilling.status = (await this.statusService.findOne(payload.status_id)).body
+                //Fecha por defecto
+                if (!payload.billing_date) createBilling.billing_date = dateDefault()
                 //Guardamos y devolvemos
                 this.billingRepo.save(createBilling)
                 resolve({ message: Messages.CREATED_ROW })

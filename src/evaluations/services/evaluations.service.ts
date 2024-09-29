@@ -10,6 +10,7 @@ import { Messages } from 'src/common/messages';
 import { EvaluationsDetailsUser } from '../entities/database/info/detail-user.entity';
 import { Users } from '../../users/entities/database/users.entity';
 import { EvaluationsProjectsService } from './evaluations-projects/evaluations-projects.service';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class EvaluationsService extends ServicesPropierties implements IServices<Evaluations, CreateEvaluations, UpdateEvaluations> {
@@ -66,6 +67,8 @@ export class EvaluationsService extends ServicesPropierties implements IServices
                 //Acomodamos las relaciones
                 createEvaluation.details = await this.detailsRepo.save(payload.details)
                 createEvaluation.user_evaluated = await this.userRelations(payload.evaluated_id)
+                //Fecha por defecto
+                if (!payload.evaluation_au_date) createEvaluation.evaluation_au_date = dateDefault()
                 //Guardamos
                 const saveEval = await this.evaluationsRepo.save(createEvaluation)
                 //Enviamos la relacion del projecto, si existe

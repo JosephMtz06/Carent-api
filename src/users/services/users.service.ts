@@ -20,6 +20,7 @@ import { UsersHierarchyDepartments } from '../entities/database/hierarchies/depa
 import { UsersAddressParishes } from '../entities/database/info-users/address.entity';
 import { UsersContact } from '../entities/database/info-users/contact.entity';
 import { UsersIdentity } from '../entities/database/info-users/identity.entity';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class UsersService extends ServicesPropierties implements IServices<Users, CreateUser, UpdateUser> {
@@ -111,6 +112,10 @@ export class UsersService extends ServicesPropierties implements IServices<Users
                 createUser.address_parishes = await this.addressInfo(payload.parish_id);
                 createUser.contact = this.contactRelation(payload.contact)
                 createUser.identity = await this.identityRelation(payload.identity)
+                //Acomodamos las fechas por defecto
+                if (!payload.time_change_password) createUser.time_change_password = dateDefault(90);
+                if (!payload.admission_date) createUser.admission_date = dateDefault();
+                if (!payload.login_date) createUser.login_date = dateDefault();
                 //Guardamos
                 this.userRepo.save(createUser)
                 resolve({ message: Messages.CREATED_ROW })

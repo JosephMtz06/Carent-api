@@ -9,6 +9,7 @@ import { Repository } from 'typeorm';
 import { StatusLoadService } from '../status-load.service';
 import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class ProjectHoursService extends ServicesPropierties implements IServices<LoadProjectHours, CreateProjectHour, UpdateProjectHour> {
@@ -67,6 +68,8 @@ export class ProjectHoursService extends ServicesPropierties implements IService
                 createProjectHour.users = (await this.userService.findOne(payload.user_id)).body
                 createProjectHour.user_assigned = (await this.userAssignedService.findOne(payload.user_assigned_id)).body
                 createProjectHour.status_load = (await this.statusLoadService.findOne(payload.status_load_id)).body
+                //Fecha por defecto
+                if (!payload.register_date) createProjectHour.register_date = dateDefault()
                 //Guardamos y devolvemos
                 this.loadProRepo.save(createProjectHour)
                 resolve({ message: Messages.CREATED_ROW })

@@ -11,6 +11,7 @@ import { CompaniesService } from './companies/companies.service';
 import { CurrenciesService } from './currencies/currencies.service';
 import { StatusService } from 'src/config/services/status/status.service';
 import { Messages } from 'src/common/messages';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class ProjectsService extends ServicesPropierties implements IServices<Projects, CreateProject, UpdateProject> {
@@ -74,6 +75,8 @@ export class ProjectsService extends ServicesPropierties implements IServices<Pr
                 createProject.currency = (await this.currencyService.findOne(payload.currency_id)).body
                 createProject.company = (await this.companyService.findOne(payload.company_id)).body
                 createProject.status = (await this.statusService.findOne(payload.status_id)).body
+                //Fecha por defecto
+                if (!payload.hiring_date) createProject.hiring_date = dateDefault()
                 //Guardamos los resultados
                 this.projectRepo.save(createProject)
                 resolve({ message: Messages.CREATED_ROW })

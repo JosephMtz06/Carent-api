@@ -8,6 +8,7 @@ import { ProjectsAdditionalValues } from 'src/projects/entities/database/additio
 import { Repository } from 'typeorm';
 import { ProjectsService } from '../projects.service';
 import { StatusService } from 'src/config/services/status/status.service';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class AdditionalValueService extends ServicesPropierties implements IServices<ProjectsAdditionalValues, CreateAdditionalProjectValue, UpdateAdditionalProjectValue> {
@@ -56,6 +57,8 @@ export class AdditionalValueService extends ServicesPropierties implements IServ
                 //Relaciones
                 createAdditionalValue.project = (await this.projectService.findOne(payload.project_id)).body
                 createAdditionalValue.status = (await this.statusService.findOne(payload.status_id)).body
+                //Fecha por defecto
+                if (!payload.register_date) createAdditionalValue.register_date = dateDefault()
                 //Guardamos
                 this.addValuesRepo.save(createAdditionalValue)
                 resolve({ message: Messages.CREATED_ROW })

@@ -9,6 +9,7 @@ import { ConceptAdminHoursService } from '../concept-admin-hours/concept-admin-h
 import { StatusLoadService } from '../status-load.service';
 import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class AdminHoursService extends ServicesPropierties implements IServices<LoadAdminHours, CreateAdminHour, UpdateAdminHour> {
@@ -66,6 +67,8 @@ export class AdminHoursService extends ServicesPropierties implements IServices<
                 createAdminHour.users = ((await this.userService.findOne(payload.user_id)).body)
                 createAdminHour.admin_concept = (await this.adminConceptService.findOne(payload.admin_hour_concept_id)).body
                 createAdminHour.status_load = (await this.statusLoadService.findOne(payload.status_load_id)).body
+                //Fecha por defecto
+                if (!payload.register_date) createAdminHour.register_date = dateDefault()
                 //Guardamos y enviamos mensaje
                 this.loadAdminHourRepo.save(createAdminHour)
                 resolve({ message: Messages.CREATED_ROW })

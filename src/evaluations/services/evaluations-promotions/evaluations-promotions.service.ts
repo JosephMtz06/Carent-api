@@ -9,6 +9,7 @@ import { PositionsService } from '../../../users/services/positions/positions.se
 import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
 import { UsersService } from '../../../users/services/users.service';
+import dateDefault from 'src/common/dateDefault';
 
 @Injectable()
 export class EvaluationsPromotionsService extends ServicesPropierties implements IServices<EvaluationsPromotions, CreateEvaluationsPromotions, UpdateEvaluationsPromotions> {
@@ -67,6 +68,8 @@ export class EvaluationsPromotionsService extends ServicesPropierties implements
                 if (payload.position_approved_id) createPromotions.position_approved = (await this.positionServices.findOne(payload.position_approved_id)).body
                 if (payload.approved_by_id) createPromotions.user_approved = (await this.userServices.findOne(payload.approved_by_id)).body
                 createPromotions.user_evaluated = (await this.userServices.findOne(payload.user_evaluated_id)).body
+                //Fecha por defecto
+                if (!payload.promotion_date) createPromotions.promotion_date = dateDefault()
                 //Guardamos
                 this.promotionsRepo.save(createPromotions)
                 resolve({ message: Messages.CREATED_ROW })
