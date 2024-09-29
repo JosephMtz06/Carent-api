@@ -18,9 +18,9 @@ export class Users {
     user_code: string;
     @Exclude()
     @Index({ unique: false })
-    @Column({ type: 'blob', comment: "Contraseña del usuario" })
+    @Column({ type: 'blob', comment: "Contraseña del usuario", length: 255 })
     password: Buffer;
-    @Column({ type: 'date', default: () => '', comment: "Fecha para cambio de contraseña" })
+    @Column({ type: 'date', nullable: true, comment: "Fecha para cambio de contraseña" })
     time_change_password: Date;
     @Column({ type: 'varchar', length: 20, comment: "Primer Nombre del usuario" })
     first_name: string;
@@ -44,11 +44,11 @@ export class Users {
     @ManyToOne(() => UsersAddressParishes)
     @JoinColumn({ name: 'parish_id', referencedColumnName: 'parish_id', foreignKeyConstraintName: 'FK_address_user_id' })
     address_parishes: UsersAddressParishes
-    @Column({ type: 'date', default: () => '', comment: "Fecha de ingreso" })
+    @Column({ type: 'date', nullable: true, comment: "Fecha de ingreso" })
     admission_date?: Date;
     @Column({ type: 'date', nullable: true, comment: "Fecha de egreso" })
     departure_date?: Date;
-    @Column({ type: 'date', default: () => '', comment: "Fecha de ultimo inicio de sesión" })
+    @Column({ type: 'date', nullable: true, comment: "Fecha de ultimo inicio de sesión" })
     login_date: Date;
     @Column({ type: 'tinyint', default: 0, comment: "Define si el usuario en cuestión es Admin" })
     is_admin: number;

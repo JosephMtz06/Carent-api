@@ -11,7 +11,7 @@ export class Projects {
     project_id: number
     @Column({ type: 'text', comment: "Nombre del proyecto" })
     project_description: string
-    @Column({ type: 'date', default: () => '', comment: "Fecha del contrato" })
+    @Column({ type: 'date', nullable: true, comment: "Fecha del contrato" })
     hiring_date?: Date
     @Column({ type: 'decimal', precision: 25, scale: 2, comment: "Valor del contrato" })
     project_value: number
