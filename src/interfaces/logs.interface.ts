@@ -5,12 +5,12 @@ export interface ICreateLog {
     affected_table: string,
     old_value?: string,
     new_value: string,
-    register_date?: Date,
+    register_date?: string,
     action_id: number
 }
 
 export interface ICreateErrorLog {
     affected_object: string,
     error_message: string,
-    error_date?: Date
+    error_date?: string
 }

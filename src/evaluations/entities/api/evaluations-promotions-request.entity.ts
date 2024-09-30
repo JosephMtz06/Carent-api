@@ -6,7 +6,7 @@ export class CreateEvaluationsPromotions implements ICreateEvaluationsPromotions
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    promotion_date?: Date;
+    promotion_date?: string;
     @IsOptional()
     @IsNotEmpty()
     memorandum?: Buffer;

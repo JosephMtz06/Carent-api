@@ -9,7 +9,7 @@ export class CreateAdditionalProjectValue implements IAdditionalProjectValue {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    register_date?: Date;
+    register_date?: string;
     @IsNotEmpty()
     @IsNumber()
     project_id: number;
@@ -25,7 +25,7 @@ export class CreateAdditionalProjectHours implements IAdditionalProjectHours {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    register_date?: Date;
+    register_date?: string;
     @IsNotEmpty()
     @IsNumber()
     department_assigned_id: number;

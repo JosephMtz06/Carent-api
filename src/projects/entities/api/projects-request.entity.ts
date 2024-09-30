@@ -9,7 +9,7 @@ export class CreateProject implements ICreateProjects {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    hiring_date?: Date;
+    hiring_date?: string;
     @IsNotEmpty()
     @IsNumber()
     project_value: number;
@@ -22,7 +22,7 @@ export class CreateProject implements ICreateProjects {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    closure_date?: Date;
+    closure_date?: string;
     @IsNotEmpty()
     @IsNumber()
     client_id: number;

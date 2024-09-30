@@ -8,10 +8,10 @@ export class CreateEvaluationsPeriods implements ICreateEvaluationsPeriod {
     evaluation_period_name: string;
     @IsNotEmpty()
     @IsDateString()
-    evaluation_period_date_start: Date;
+    evaluation_period_date_start: string;
     @IsNotEmpty()
     @IsDateString()
-    evaluation_period_date_end: Date;
+    evaluation_period_date_end: string;
     @IsNotEmpty()
     @IsNumber()
     status_id: number;

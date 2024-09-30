@@ -11,6 +11,6 @@ export class CreateErrorLog implements ICreateErrorLog {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    error_date?: Date;
+    error_date?: string;
 
 }

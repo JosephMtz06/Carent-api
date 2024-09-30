@@ -6,7 +6,7 @@ export class CreateHour implements InfoHour {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    register_date?: Date;
+    register_date?: string;
     @IsNotEmpty()
     @IsNumber()
     register_hour: number;

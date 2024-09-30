@@ -21,11 +21,11 @@ export class CreateEvaluations implements ICreateEvaluations {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    evaluation_au_date?: Date;
+    evaluation_au_date?: string;
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    evaluation_date: Date;
+    evaluation_date: string;
     @IsNotEmpty()
     @IsNumber()
     evaluated_id: number;

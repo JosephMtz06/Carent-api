@@ -5,8 +5,8 @@ export interface ICreateEvaluationsDetails {
 }
 
 export interface ICreateEvaluations {
-    evaluation_au_date?: Date,
-    evaluation_date: Date,
+    evaluation_au_date?: string,
+    evaluation_date: string,
     details: ICreateEvaluationsDetails,
     evaluated_id: number,
     evaluator_id: number
@@ -14,13 +14,13 @@ export interface ICreateEvaluations {
 
 export interface ICreateEvaluationsPeriod {
     evaluation_period_name: string,
-    evaluation_period_date_start: Date,
-    evaluation_period_date_end: Date,
+    evaluation_period_date_start: string,
+    evaluation_period_date_end: string,
     status_id: number
 }
 
 export interface ICreateEvaluationsPromotions {
-    promotion_date?: Date,
+    promotion_date?: string,
     memorandum?: Buffer,
     evaluation_id: number,
     position_propouse_id: number,

@@ -24,7 +24,7 @@ export class CreateLog implements ICreateLog {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    register_date?: Date;
+    register_date?: string;
     @IsNotEmpty()
     @IsNumber()
     action_id: number;

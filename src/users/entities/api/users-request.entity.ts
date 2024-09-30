@@ -37,7 +37,7 @@ export class CreateUser implements ICreateUsers {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    time_change_password?: Date;
+    time_change_password?: string;
     @IsNotEmpty()
     @IsString()
     first_name: string;
@@ -52,7 +52,7 @@ export class CreateUser implements ICreateUsers {
     second_surname?: string;
     @IsNotEmpty()
     @IsDateString()
-    birthday: Date;
+    birthday: string;
     @IsNotEmpty()
     @IsNumber()
     position_id: number;
@@ -65,15 +65,15 @@ export class CreateUser implements ICreateUsers {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    admission_date?: Date;
+    admission_date?: string;
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    departure_date?: Date;
+    departure_date?: string;
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    login_date?: Date;
+    login_date?: string;
     @IsOptional()
     @IsNotEmpty()
     @IsNumber()

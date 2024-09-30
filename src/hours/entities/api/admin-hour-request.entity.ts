@@ -14,7 +14,7 @@ export class CreateAdminHour extends CreateHour implements ICreateAdminHour {
     @IsOptional()
     @IsNotEmpty()
     @IsDateString()
-    approved_date?: Date;
+    approved_date?: string;
 }
 
 export class UpdateAdminHour extends PartialType(CreateAdminHour) { }
