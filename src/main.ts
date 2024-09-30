@@ -1,17 +1,25 @@
 import { NestFactory, Reflector } from '@nestjs/core';
 import * as dotenv from 'dotenv';
+import * as fs from 'fs'
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 
 //Local Import
 import { ApiModule } from './api.module';
 import { Messages } from './common/messages';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { HttpsOptions } from '@nestjs/common/interfaces/external/https-options.interface';
 
 //Config Environment
 dotenv.config()
 
 async function bootstrap() {
-  const api = await NestFactory.create(ApiModule);
+  //HTTPS config
+  const httpsOptions: HttpsOptions = {
+    key: fs.readFileSync(process.env['SSL_KEY_PATH']),
+    cert: fs.readFileSync(process.env['SSL_CERT_PATH']),
+  }
+
+  const api = await NestFactory.create(ApiModule, { httpsOptions });
   const PORT = process.env.PORT || 3000
 
   //Doc API
@@ -31,6 +39,7 @@ async function bootstrap() {
 
   //Init corps
   api.enableCors();
+
   await api.listen(PORT, '0.0.0.0', () => {
     console.log(Messages.INIT_SERVER)
   });
