@@ -30,7 +30,7 @@ export class CarentStrategy extends PassportStrategy(Strategy, 'local') {
                 if (user.status.status_description.toLowerCase() === inactiveField || user.status.status_description.toLowerCase() == departureField)
                     throw new UnauthorizedException(Messages.AUTH_UNAUTHORIZED)
                 //Actualizamos la fecha de sesion
-                await this.userService.update(user.user_id, { login_date: new Date() })
+                await this.userService.update(user.user_id, { login_date: new Date().toISOString().split('T')[0] })
                 resolve({ body: user, message: Messages.AUTH_SUCCESS })
             } catch (error) {
                 reject(error)
