@@ -26,7 +26,7 @@ async function bootstrap() {
     }
   })()
 
-  const api = await NestFactory.create(ApiModule, { httpsOptions });
+  const api = await NestFactory.create(ApiModule, httpsOptions ? { httpsOptions } : {});
   const PORT = process.env.PORT || 3000
 
   //Doc API
