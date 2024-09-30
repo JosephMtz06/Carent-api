@@ -14,10 +14,17 @@ dotenv.config()
 
 async function bootstrap() {
   //HTTPS config
-  const httpsOptions: HttpsOptions = {
-    key: fs.readFileSync(process.env['SSL_KEY_PATH']),
-    cert: fs.readFileSync(process.env['SSL_CERT_PATH']),
-  }
+  const httpsOptions: HttpsOptions | undefined = (() => {
+    try {
+      return {
+        key: fs.readFileSync(process.env['SSL_KEY_PATH']),
+        cert: fs.readFileSync(process.env['SSL_CERT_PATH']),
+      }
+    } catch (error) {
+      console.error('Ha ocurrido un problema con los certificados', error)
+      return undefined
+    }
+  })()
 
   const api = await NestFactory.create(ApiModule, { httpsOptions });
   const PORT = process.env.PORT || 3000
