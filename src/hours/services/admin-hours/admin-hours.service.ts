@@ -4,12 +4,13 @@ import { CreateAdminHour, UpdateAdminHour } from 'src/hours/entities/api/admin-h
 import { LoadAdminHours } from 'src/hours/entities/database/admin-hours/admin-hours.entity';
 import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { UsersService } from 'src/users/services/users.service';
-import { Repository } from 'typeorm';
+import { Between, Repository } from 'typeorm';
 import { ConceptAdminHoursService } from '../concept-admin-hours/concept-admin-hours.service';
 import { StatusLoadService } from '../status-load.service';
 import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
 import dateDefault from 'src/common/dateDefault';
+import dateInterval from 'src/common/dateInterval';
 
 @Injectable()
 export class AdminHoursService extends ServicesPropierties implements IServices<LoadAdminHours, CreateAdminHour, UpdateAdminHour> {
@@ -30,7 +31,10 @@ export class AdminHoursService extends ServicesPropierties implements IServices<
     findAll(): Promise<HttpResponse<LoadAdminHours[]>> {
         return new Promise<HttpResponse<LoadAdminHours[]>>(async (resolve, reject) => {
             try {
-                const adminHours = await this.loadAdminHourRepo.find({ relations: this.relationsTable })
+                const adminHours = await this.loadAdminHourRepo.find({
+                    relations: this.relationsTable,
+                    where: { "register_date": Between(new Date(dateInterval().start), new Date(dateInterval().end)) }
+                })
                 //Si no hay errores devolvemos
                 resolve({ body: adminHours, message: Messages.SHOW_DATA + this.table })
             } catch (error) {

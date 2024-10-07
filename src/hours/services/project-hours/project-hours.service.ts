@@ -5,11 +5,12 @@ import { LoadProjectHours } from 'src/hours/entities/database/projects-hours/pro
 import IServices, { ServicesPropierties } from 'src/interfaces/services.interface';
 import { UsersAssignedService } from 'src/projects/services/users-assigned/users-assigned.service';
 import { UsersService } from 'src/users/services/users.service';
-import { Repository } from 'typeorm';
+import { Between, Repository } from 'typeorm';
 import { StatusLoadService } from '../status-load.service';
 import HttpResponse from 'src/interfaces/http.interface';
 import { Messages } from 'src/common/messages';
 import dateDefault from 'src/common/dateDefault';
+import dateInterval from 'src/common/dateInterval';
 
 @Injectable()
 export class ProjectHoursService extends ServicesPropierties implements IServices<LoadProjectHours, CreateProjectHour, UpdateProjectHour> {
@@ -34,7 +35,10 @@ export class ProjectHoursService extends ServicesPropierties implements IService
     findAll(): Promise<HttpResponse<LoadProjectHours[]>> {
         return new Promise<HttpResponse<LoadProjectHours[]>>(async (resolve, reject) => {
             try {
-                const projectHours = await this.loadProRepo.find({ relations: this.relationsTable })
+                const projectHours = await this.loadProRepo.find({
+                    relations: this.relationsTable,
+                    where: { "register_date": Between(new Date(dateInterval().start), new Date(dateInterval().end)) }
+                })
                 resolve({ body: projectHours, message: Messages.SHOW_DATA + this.table })
             } catch (error) {
                 reject(error)
