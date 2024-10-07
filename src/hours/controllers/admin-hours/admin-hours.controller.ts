@@ -3,16 +3,22 @@ import { AdminKeyGuard } from 'src/auth/guards/admin-key/admin-key.guard';
 import { ApiKeyGuard } from 'src/auth/guards/api-key/api-key.guard';
 import { CreateAdminHour, UpdateAdminHour } from 'src/hours/entities/api/admin-hour-request.entity';
 import { AdminHoursService } from 'src/hours/services/admin-hours/admin-hours.service';
+import { FilterAdminHoursService } from 'src/hours/services/admin-hours/filter-admin-hours/filter-admin-hours.service';
 
 @UseGuards(ApiKeyGuard)
 @Controller('admin-hours')
 export class AdminHoursController {
-    constructor(private admHourService: AdminHoursService) { }
+    constructor(private admHourService: FilterAdminHoursService) { }
 
     @Get()
     getAll() {
         return this.admHourService.findAll()
     };
+
+    @Get('perUser/:id')
+    getAllPerUser(@Param('id', ParseIntPipe) columnId: number) {
+        return this.admHourService.findAllPerUser(columnId)
+    }
 
     @UseGuards(AdminKeyGuard)
     @Post('create')

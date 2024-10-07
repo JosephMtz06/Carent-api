@@ -13,6 +13,8 @@ import { StatusLoadService } from './services/status-load.service';
 import { ProjectHoursController } from './controllers/project-hours/project-hours.controller';
 import { AdminHoursController } from './controllers/admin-hours/admin-hours.controller';
 import { StatusLoadController } from './controllers/status-load.controller';
+import { FilterProjectHoursService } from './services/project-hours/filter-project-hours/filter-project-hours.service';
+import { FilterAdminHoursService } from './services/admin-hours/filter-admin-hours/filter-admin-hours.service';
 
 @Module({
     imports: [
@@ -25,7 +27,7 @@ import { StatusLoadController } from './controllers/status-load.controller';
         UsersModule,
         ProjectsModule
     ],
-    providers: [ConceptAdminHoursService, AdminHoursService, ProjectHoursService, StatusLoadService],
+    providers: [ConceptAdminHoursService, AdminHoursService, ProjectHoursService, StatusLoadService, FilterProjectHoursService, FilterAdminHoursService],
     controllers: [ProjectHoursController, AdminHoursController, StatusLoadController]
 })
 export class HoursModule { }

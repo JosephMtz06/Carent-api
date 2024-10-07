@@ -2,17 +2,29 @@ import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, UseGuards } from
 import { AdminKeyGuard } from 'src/auth/guards/admin-key/admin-key.guard';
 import { ApiKeyGuard } from 'src/auth/guards/api-key/api-key.guard';
 import { CreateProjectHour, UpdateProjectHour } from 'src/hours/entities/api/project-hour-request.entity';
+import { FilterProjectHoursService } from 'src/hours/services/project-hours/filter-project-hours/filter-project-hours.service';
 import { ProjectHoursService } from 'src/hours/services/project-hours/project-hours.service';
 
 @UseGuards(ApiKeyGuard)
 @Controller('project-hours')
 export class ProjectHoursController {
-    constructor(private proHourService: ProjectHoursService) { }
+    constructor(
+        private proHourService: FilterProjectHoursService) { }
 
     @Get()
     getAll() {
         return this.proHourService.findAll()
     };
+
+    @Get('/perUser/:id')
+    getAllPerUser(@Param('id', ParseIntPipe) columnId: number) {
+        return this.proHourService.findAllPerUser(columnId)
+    }
+
+    @Get('/perManager/:id')
+    getAllPerManager(@Param('id', ParseIntPipe) columnId: number) {
+        return this.proHourService.findAllPerManager(columnId)
+    }
 
     @UseGuards(AdminKeyGuard)
     @Post('create')

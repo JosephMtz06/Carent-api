@@ -15,10 +15,10 @@ import dateInterval from 'src/common/dateInterval';
 @Injectable()
 export class AdminHoursService extends ServicesPropierties implements IServices<LoadAdminHours, CreateAdminHour, UpdateAdminHour> {
     constructor(
-        @InjectRepository(LoadAdminHours) private loadAdminHourRepo: Repository<LoadAdminHours>,
-        private userService: UsersService,
-        private adminConceptService: ConceptAdminHoursService,
-        private statusLoadService: StatusLoadService
+        @InjectRepository(LoadAdminHours) protected loadAdminHourRepo: Repository<LoadAdminHours>,
+        protected userService: UsersService,
+        protected adminConceptService: ConceptAdminHoursService,
+        protected statusLoadService: StatusLoadService
     ) {
         super('Load Admin Hours', [
             "users",
