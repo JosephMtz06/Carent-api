@@ -20,3 +20,17 @@ export class CreateHour implements InfoHour {
     @IsNumber()
     status_load_id: number;
 }
+
+/**
+ * Body para el findAll de las horas que define el intervalo inicial o final de la fecha
+ */
+export class DateIntervalReq {
+    @IsOptional()
+    @IsNotEmpty()
+    @IsDateString()
+    start_date?: string
+    @IsOptional()
+    @IsNotEmpty()
+    @IsDateString()
+    end_date?: string
+}

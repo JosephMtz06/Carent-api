@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, UseGuards } from '@nestjs/common';
 import { AdminKeyGuard } from 'src/auth/guards/admin-key/admin-key.guard';
 import { ApiKeyGuard } from 'src/auth/guards/api-key/api-key.guard';
+import { DateIntervalReq } from 'src/hours/entities/api/hours-request.entity';
 import { CreateProjectHour, UpdateProjectHour } from 'src/hours/entities/api/project-hour-request.entity';
 import { FilterProjectHoursService } from 'src/hours/services/project-hours/filter-project-hours/filter-project-hours.service';
 import { ProjectHoursService } from 'src/hours/services/project-hours/project-hours.service';
@@ -24,6 +25,11 @@ export class ProjectHoursController {
     @Get('/perManager/:id')
     getAllPerManager(@Param('id', ParseIntPipe) columnId: number) {
         return this.proHourService.findAllPerManager(columnId)
+    }
+
+    @Get('/dateInterval')
+    getAllPerDate(@Body() payload: DateIntervalReq) {
+        return this.proHourService.findAllPerDate(payload)
     }
 
     @UseGuards(AdminKeyGuard)

@@ -5,9 +5,29 @@ import { Between } from 'typeorm';
 import HttpResponse from 'src/interfaces/http.interface';
 import { LoadProjectHours } from 'src/hours/entities/database/projects-hours/project-hours.entity';
 import { Messages } from 'src/common/messages';
+import { DateIntervalReq } from 'src/hours/entities/api/hours-request.entity';
+import IHoursIntervalPropierties from 'src/interfaces/dateInterval.interface';
 
 @Injectable()
-export class FilterProjectHoursService extends ProjectHoursService {
+export class FilterProjectHoursService extends ProjectHoursService implements IHoursIntervalPropierties<LoadProjectHours> {
+    async findAllPerDate(payload: DateIntervalReq): Promise<HttpResponse<LoadProjectHours[]>> {
+        try {
+            const start = payload.start_date ?? dateInterval().start;
+            const end = payload.end_date ?? dateInterval().end;
+            //Una vez acomodamos las fechas hacemos el request
+            const projectHours = await this.loadProRepo.find({
+                relations: this.relationsTable,
+                where: {
+                    "register_date": Between(new Date(start), new Date(end)),
+                }
+            })
+            //Si todo es correcto, devolvemos
+            return { body: projectHours, message: Messages.SHOW_DATA + this.table }
+        } catch (error) {
+            throw error
+        }
+    }
+
     /**
      * Filtra las horas por usuario que registra
      * @param userId Id del usuario
