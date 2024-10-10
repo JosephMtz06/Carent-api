@@ -27,7 +27,7 @@ export class ProjectHoursController {
         return this.proHourService.findAllPerManager(columnId)
     }
 
-    @Get('/dateInterval')
+    @Post('/dateInterval')
     getAllPerDate(@Body() payload: DateIntervalReq) {
         return this.proHourService.findAllPerDate(payload)
     }

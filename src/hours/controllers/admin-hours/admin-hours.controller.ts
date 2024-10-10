@@ -21,7 +21,7 @@ export class AdminHoursController {
         return this.admHourService.findAllPerUser(columnId)
     }
 
-    @Get('/dateInterval')
+    @Post('/dateInterval')
     getAllPerDate(@Body() payload: DateIntervalReq) {
         return this.admHourService.findAllPerDate(payload)
     }
