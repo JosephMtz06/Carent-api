@@ -15,7 +15,10 @@ export class ClientsServicesService extends ServicesPropierties implements IServ
     findAll(): Promise<HttpResponse<ClientsServices[]>> {
         return new Promise<HttpResponse<ClientsServices[]>>(async (resolve, reject) => {
             try {
-                const clientServices = await this.clientSerRepo.find({ relations: this.relationsTable })
+                const clientServices = await this.clientSerRepo.find({
+                    relations: this.relationsTable,
+                    where: { "status": { "status_id": 1 } }
+                })
                 resolve({ body: clientServices, message: Messages.SHOW_DATA + this.table })
             } catch (error) {
                 reject(error)

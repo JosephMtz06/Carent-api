@@ -23,7 +23,7 @@ export class CreateClients implements ICreateClients {
     @IsNumber()
     country_id: number;
     @IsNotEmpty()
-    @IsPhoneNumber()
+    @IsString()
     tax_phone: string;
     @IsOptional()
     @IsNotEmpty()
@@ -31,7 +31,7 @@ export class CreateClients implements ICreateClients {
     website?: string;
     @IsOptional()
     @IsNotEmpty()
-    @IsEmail()
+    @IsString()
     tax_mail: string;
     @IsNotEmpty()
     @IsNumber()
