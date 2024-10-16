@@ -1,6 +1,7 @@
 export interface ICreateClients {
     partner_id: number,
     client_code: string,
+    client_address: string,
     rif: string,
     nit?: number,
     bussiness_name: string,

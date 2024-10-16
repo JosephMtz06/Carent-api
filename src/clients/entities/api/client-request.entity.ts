@@ -11,6 +11,9 @@ export class CreateClients implements ICreateClients {
     client_code: string;
     @IsNotEmpty()
     @IsString()
+    client_address: string;
+    @IsNotEmpty()
+    @IsString()
     rif: string;
     @IsOptional()
     @IsNotEmpty()
