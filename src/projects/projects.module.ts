@@ -23,6 +23,8 @@ import { ProjectsController } from './controllers/projects.controller';
 import { ProjectsAssignedController } from './controllers/projects-assigned/projects-assigned.controller';
 import { AdditionalController } from './controllers/projects-additional/additional.controller';
 import { ClosureController } from './controllers/projects-closure/closure.controller';
+import { CompaniesController } from './controllers/companies/companies.controller';
+import { CurrenciesController } from './controllers/currencies/currencies.controller';
 
 @Module({
     imports: [
@@ -41,7 +43,7 @@ import { ClosureController } from './controllers/projects-closure/closure.contro
         ClientsModule
     ],
     providers: [ProjectsService, CurrenciesService, CompaniesService, DepartmentsAssignedService, UsersAssignedService, AdditionalValueService, AdditionalHoursService, ClosureProjectsService],
-    controllers: [ProjectsController, ProjectsAssignedController, AdditionalController, ClosureController],
+    controllers: [ProjectsController, ProjectsAssignedController, AdditionalController, ClosureController, CompaniesController, CurrenciesController],
     exports: [ProjectsService, UsersAssignedService]
 })
 export class ProjectsModule { }
