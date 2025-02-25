@@ -32,6 +32,11 @@ export class ProjectHoursController {
         return this.proHourService.findAllPerDate(payload)
     }
 
+    @Post('/perProject/:id')
+    getAllPerProject(@Param('id', ParseIntPipe) columnId: number, @Body() payload: DateIntervalReq) {
+        return this.proHourService.findAllPerProject(columnId, payload)
+    }
+
     @UseGuards(AdminKeyGuard)
     @Post('create')
     generate(@Body() payload: CreateProjectHour) {
