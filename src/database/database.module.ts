@@ -37,6 +37,7 @@ import { ProjectsDepartmentsAssigned } from 'src/projects/entities/database/assi
 import { ProjectsUsersAssigned } from 'src/projects/entities/database/assigned/users-assigned.entity';
 import { ProjectsCompanies } from 'src/projects/entities/database/info-projects/companies.entity';
 import { ProjectsCurrencies } from 'src/projects/entities/database/info-projects/currencies.entity';
+import { ProjectsIntervalEvaluations } from 'src/projects/entities/database/project-evaluation/project-evaluation.entity';
 import { Projects } from 'src/projects/entities/database/projects.entity';
 import { UsersHierarchyDepartments } from 'src/users/entities/database/hierarchies/departments-hierarchy.entity';
 import { UsersHierarchyPositions, UsersPositionType } from 'src/users/entities/database/hierarchies/position-hierarchy.entity';
@@ -85,6 +86,7 @@ dotenv.config()
                     ProjectsAdditionalHours,
                     ProjectsAdditionalValues,
                     ProjectsClosure,
+                    ProjectsIntervalEvaluations,
                     BillingsConceptsType,
                     BillingsConcepts,
                     BillingsIva,

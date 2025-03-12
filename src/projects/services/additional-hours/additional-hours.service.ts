@@ -16,6 +16,8 @@ export class AdditionalHoursService implements IServices<ProjectsAdditionalHours
     table: string = 'Aditional hours project';
     relationsTable: string[] = [
         'department_assigned',
+        'department_assigned.department',
+        'department_assigned.project',
         'status'
     ];
 

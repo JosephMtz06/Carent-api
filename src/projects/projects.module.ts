@@ -25,6 +25,9 @@ import { AdditionalController } from './controllers/projects-additional/addition
 import { ClosureController } from './controllers/projects-closure/closure.controller';
 import { CompaniesController } from './controllers/companies/companies.controller';
 import { CurrenciesController } from './controllers/currencies/currencies.controller';
+import { ProjectsIntervalEvaluations } from './entities/database/project-evaluation/project-evaluation.entity';
+import { IntervalEvalService } from './services/interval-eval/interval-eval.service';
+import { IntervalEvalController } from './controllers/interval-eval/interval-eval.controller';
 
 @Module({
     imports: [
@@ -36,14 +39,15 @@ import { CurrenciesController } from './controllers/currencies/currencies.contro
             ProjectsUsersAssigned,
             ProjectsAdditionalHours,
             ProjectsAdditionalValues,
-            ProjectsClosure
+            ProjectsClosure,
+            ProjectsIntervalEvaluations
         ]),
         ControlModule,
         UsersModule,
         ClientsModule
     ],
-    providers: [ProjectsService, CurrenciesService, CompaniesService, DepartmentsAssignedService, UsersAssignedService, AdditionalValueService, AdditionalHoursService, ClosureProjectsService],
-    controllers: [ProjectsController, ProjectsAssignedController, AdditionalController, ClosureController, CompaniesController, CurrenciesController],
+    providers: [ProjectsService, CurrenciesService, CompaniesService, DepartmentsAssignedService, UsersAssignedService, AdditionalValueService, AdditionalHoursService, ClosureProjectsService, IntervalEvalService],
+    controllers: [ProjectsController, ProjectsAssignedController, AdditionalController, ClosureController, CompaniesController, CurrenciesController, IntervalEvalController],
     exports: [ProjectsService, UsersAssignedService]
 })
 export class ProjectsModule { }

@@ -47,3 +47,9 @@ export interface IClosureProject {
     closure_comments: string,
     project_id: number
 }
+
+//Interval project evuation
+export interface IProjectsEvalInterval {
+    interval_date?: string,
+    project_id: number
+}
