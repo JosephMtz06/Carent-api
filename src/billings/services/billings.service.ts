@@ -67,6 +67,28 @@ export class BillingsService extends ServicesPropierties implements IServices<Bi
         })
     }
 
+    findPerProject(columnId: number): Promise<HttpResponse<Billings[]>> {
+        return new Promise<HttpResponse<Billings[]>>(async (resolve, reject) => {
+            try {
+                const billings = await this.billingRepo.find({
+                    relations: this.relationsTable,
+                    where: {
+                        "projects": {
+                            "project_id": columnId
+                        }
+                    },
+                    order: {
+                        'billing_id': 'ASC'
+                    }
+                })
+                //Devolvemos
+                resolve({ body: billings, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
     create(payload: CreateBillings): Promise<HttpResponse<Billings>> {
         return new Promise<HttpResponse<Billings>>(async (resolve, reject) => {
             try {

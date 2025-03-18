@@ -30,4 +30,9 @@ export class BillingsController {
     getOne(@Param('id', ParseIntPipe) columnId: number) {
         return this.billingService.findOne(columnId)
     };
+
+    @Get('/project/:id')
+    getPerProject(@Param('id', ParseIntPipe) columnId: number) {
+        return this.billingService.findPerProject(columnId)
+    }
 }
