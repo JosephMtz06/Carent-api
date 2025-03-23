@@ -48,4 +48,28 @@ export class FilterAdminHoursService extends AdminHoursService implements IHours
             throw error
         }
     }
+
+    /**
+* Filtra las horas por departamento
+* @param departId Id del departamento
+*/
+    async findAllPerDepart(departId: number): Promise<HttpResponse<LoadAdminHours[]>> {
+        try {
+            const adminHours = await this.loadAdminHourRepo.find({
+                relations: this.relationsTable,
+                where: {
+                    "register_date": Between(new Date(dateInterval().start), new Date(dateInterval().end)),
+                    "users": {
+                        "hierarchy_departments": {
+                            "department_id": departId
+                        }
+                    }
+                }
+            })
+            //Si todo es correcto, devolvemos
+            return { body: adminHours, message: Messages.SHOW_DATA + this.table }
+        } catch (error) {
+            throw error
+        }
+    }
 }

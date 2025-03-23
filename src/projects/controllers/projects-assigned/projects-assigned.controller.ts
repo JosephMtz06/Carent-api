@@ -49,8 +49,18 @@ export class ProjectsAssignedController {
         return this.proDepartAssignedService.findOne(columnId)
     };
 
+    @Get('department/manager/:id')
+    getAllManagerAssigned(@Param('id', ParseIntPipe) columnId: number) {
+        return this.proDepartAssignedService.findAllManager(columnId)
+    };
+
     @Get('users/:id')
     getOneUserAssigned(@Param('id', ParseIntPipe) columnId: number) {
         return this.proUsersAssignedService.findOne(columnId)
     };
+
+    @Get('users/user/:id')
+    getAllUserAssigned(@Param('id', ParseIntPipe) columnId: number) {
+        return this.proUsersAssignedService.findAllUser(columnId)
+    }
 }

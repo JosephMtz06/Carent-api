@@ -22,6 +22,7 @@ export class AdminHoursService extends ServicesPropierties implements IServices<
     ) {
         super('Load Admin Hours', [
             "users",
+            "users.hierarchy_departments",
             "admin_concept",
             "approved_by",
             "status_load"

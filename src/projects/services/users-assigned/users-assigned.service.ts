@@ -37,6 +37,25 @@ export class UsersAssignedService extends ServicesPropierties implements IServic
         })
     }
 
+    findAllUser(columnId: number): Promise<HttpResponse<ProjectsUsersAssigned[]>> {
+        return new Promise<HttpResponse<ProjectsUsersAssigned[]>>(async (resolve, reject) => {
+            try {
+                const usersAssigned = await this.userAssignedRepo.find({
+                    where: {
+                        'user': {
+                            'user_id': columnId
+                        }
+                    },
+                    relations: this.relationsTable
+                })
+                //Devolvemos
+                resolve({ body: usersAssigned, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
     findOne(columnId: number): Promise<HttpResponse<ProjectsUsersAssigned>> {
         return new Promise<HttpResponse<ProjectsUsersAssigned>>(async (resolve, reject) => {
             try {

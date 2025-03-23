@@ -36,6 +36,25 @@ export class DepartmentsAssignedService extends ServicesPropierties implements I
         })
     }
 
+    findAllManager(columnId: number): Promise<HttpResponse<ProjectsDepartmentsAssigned[]>> {
+        return new Promise<HttpResponse<ProjectsDepartmentsAssigned[]>>(async (resolve, reject) => {
+            try {
+                const usersAssigned = await this.departmentAssignedRepo.find({
+                    where: {
+                        "user": {
+                            'user_id': columnId
+                        }
+                    },
+                    relations: this.relationsTable
+                })
+                //Devolvemos
+                resolve({ body: usersAssigned, message: Messages.SHOW_DATA + this.table })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
+
     findOne(columnId: number): Promise<HttpResponse<ProjectsDepartmentsAssigned>> {
         return new Promise<HttpResponse<ProjectsDepartmentsAssigned>>(async (resolve, reject) => {
             try {

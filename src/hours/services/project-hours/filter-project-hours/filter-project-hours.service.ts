@@ -75,6 +75,32 @@ export class FilterProjectHoursService extends ProjectHoursService implements IH
     }
 
     /**
+    * Filtra las horas por departamento
+    * @param departId Id del departamento
+    */
+    async findAllPerDepart(departId: number): Promise<HttpResponse<LoadProjectHours[]>> {
+        try {
+            const adminHours = await this.loadProRepo.find({
+                relations: this.relationsTable,
+                where: {
+                    "register_date": Between(new Date(dateInterval().start), new Date(dateInterval().end)),
+                    "user_assigned": {
+                        "department_assigned": {
+                            "department": {
+                                "department_id": departId
+                            }
+                        }
+                    }
+                }
+            })
+            //Si todo es correcto, devolvemos
+            return { body: adminHours, message: Messages.SHOW_DATA + this.table }
+        } catch (error) {
+            throw error
+        }
+    }
+
+    /**
      * Filtra por proyecto en un intervalo de fecha
      * @param projectId Id del proyecto
      * @param payload Intervalo de fechas

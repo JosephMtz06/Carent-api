@@ -15,7 +15,8 @@ export class IntervalEvalService extends ServicesPropierties implements IService
         private projectService: ProjectsService
     ) {
         super("Relation Eval Project", [
-            'projects'
+            'projects',
+            'projects.clients'
         ])
     }
 
