@@ -94,13 +94,13 @@ export class ProjectsService extends ServicesPropierties implements IServices<Pr
                 //Si existe acomodamos el update
                 const updateProject = this.projectRepo.merge(project, payload)
                 //Acomodamos las relaciones
-                updateProject.clients = (await this.clientsService.findOne(payload.client_id)).body
-                updateProject.partner = (await this.usersService.findOne(payload.partner_id)).body
-                updateProject.quality_partner = (await this.usersService.findOne(payload.quality_partner_id)).body
-                updateProject.manager = (await this.usersService.findOne(payload.manager_id)).body
-                updateProject.currency = (await this.currencyService.findOne(payload.currency_id)).body
-                updateProject.company = (await this.companyService.findOne(payload.company_id)).body
-                updateProject.status = (await this.statusService.findOne(payload.status_id)).body
+                if (updateProject.clients) updateProject.clients = (await this.clientsService.findOne(payload.client_id)).body
+                if (updateProject.partner) updateProject.partner = (await this.usersService.findOne(payload.partner_id)).body
+                if (updateProject.quality_partner) updateProject.quality_partner = (await this.usersService.findOne(payload.quality_partner_id)).body
+                if (updateProject.manager) updateProject.manager = (await this.usersService.findOne(payload.manager_id)).body
+                if (updateProject.currency) updateProject.currency = (await this.currencyService.findOne(payload.currency_id)).body
+                if (updateProject.company) updateProject.company = (await this.companyService.findOne(payload.company_id)).body
+                if (updateProject.status) updateProject.status = (await this.statusService.findOne(payload.status_id)).body
                 //Guardamos los resultados
                 this.projectRepo.save(updateProject)
                 resolve({ message: Messages.UPDATE_ROW })
