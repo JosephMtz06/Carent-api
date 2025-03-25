@@ -107,4 +107,21 @@ export class UsersAssignedService extends ServicesPropierties implements IServic
             }
         })
     }
+
+    /**
+     * Metodo que elimina una asignacion de usuario
+     * @param columnId ID del usuario asignado
+     */
+    delete(columnId: number): Promise<HttpResponse<ProjectsUsersAssigned>> {
+        return new Promise<HttpResponse<ProjectsUsersAssigned>>(async (resolve, reject) => {
+            try {
+                const userAssigned = (await this.findOne(columnId)).body
+                //Si la encuentra, borramos
+                await this.userAssignedRepo.delete(userAssigned.user_assigned_id)
+                resolve({ message: Messages.DELETE_ROW })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, UseGuards } from '@nestjs/common';
 import { AdminKeyGuard } from 'src/auth/guards/admin-key/admin-key.guard';
 import { ApiKeyGuard } from 'src/auth/guards/api-key/api-key.guard';
 import { CreateProjectAssigned, CreateProjectDepartment, UpdateProjectAssigned, UpdateProjectDepartment } from 'src/projects/entities/api/assigned-request.entity';
@@ -42,6 +42,18 @@ export class ProjectsAssignedController {
     @Put('users/update/:id')
     modifyUsersAssigned(@Param('id', ParseIntPipe) columnId: number, @Body() payload: UpdateProjectAssigned) {
         return this.proUsersAssignedService.update(columnId, payload)
+    }
+
+    @UseGuards(AdminKeyGuard)
+    @Delete('department/delete/:id')
+    clearDepartment(@Param('id', ParseIntPipe) columnId: number) {
+        return this.proDepartAssignedService.delete(columnId)
+    }
+
+    @UseGuards(AdminKeyGuard)
+    @Delete('users/delete/:id')
+    clearUser(@Param('id', ParseIntPipe) columnId: number) {
+        return this.proUsersAssignedService.delete(columnId)
     }
 
     @Get('department/:id')

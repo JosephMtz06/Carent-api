@@ -107,4 +107,21 @@ export class DepartmentsAssignedService extends ServicesPropierties implements I
             }
         })
     }
+
+    /**
+     * Metodo que elimina una asignacion de departamento
+     * @param columnId ID del departamento asignado
+     */
+    delete(columnId: number): Promise<HttpResponse<ProjectsDepartmentsAssigned>> {
+        return new Promise<HttpResponse<ProjectsDepartmentsAssigned>>(async (resolve, reject) => {
+            try {
+                const departmentAssigned = (await this.findOne(columnId)).body
+                //Si la encuentra, borramos
+                await this.departmentAssignedRepo.delete(departmentAssigned.department_assigned_id)
+                resolve({ message: Messages.DELETE_ROW })
+            } catch (error) {
+                reject(error)
+            }
+        })
+    }
 }
