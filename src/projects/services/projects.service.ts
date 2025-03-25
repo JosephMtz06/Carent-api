@@ -94,13 +94,13 @@ export class ProjectsService extends ServicesPropierties implements IServices<Pr
                 //Si existe acomodamos el update
                 const updateProject = this.projectRepo.merge(project, payload)
                 //Acomodamos las relaciones
-                if (updateProject.clients) updateProject.clients = (await this.clientsService.findOne(payload.client_id)).body
-                if (updateProject.partner) updateProject.partner = (await this.usersService.findOne(payload.partner_id)).body
-                if (updateProject.quality_partner) updateProject.quality_partner = (await this.usersService.findOne(payload.quality_partner_id)).body
-                if (updateProject.manager) updateProject.manager = (await this.usersService.findOne(payload.manager_id)).body
-                if (updateProject.currency) updateProject.currency = (await this.currencyService.findOne(payload.currency_id)).body
-                if (updateProject.company) updateProject.company = (await this.companyService.findOne(payload.company_id)).body
-                if (updateProject.status) updateProject.status = (await this.statusService.findOne(payload.status_id)).body
+                if (payload.client_id) updateProject.clients = (await this.clientsService.findOne(payload.client_id)).body
+                if (payload.partner_id) updateProject.partner = (await this.usersService.findOne(payload.partner_id)).body
+                if (payload.quality_partner_id) updateProject.quality_partner = (await this.usersService.findOne(payload.quality_partner_id)).body
+                if (payload.manager_id) updateProject.manager = (await this.usersService.findOne(payload.manager_id)).body
+                if (payload.currency_id) updateProject.currency = (await this.currencyService.findOne(payload.currency_id)).body
+                if (payload.company_id) updateProject.company = (await this.companyService.findOne(payload.company_id)).body
+                if (payload.status_id) updateProject.status = (await this.statusService.findOne(payload.status_id)).body
                 //Guardamos los resultados
                 this.projectRepo.save(updateProject)
                 resolve({ message: Messages.UPDATE_ROW })
