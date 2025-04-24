@@ -26,7 +26,8 @@ export class EvaluationsService extends ServicesPropierties implements IServices
             'user_evaluated.hierarchy_positions',
             'user_evaluated.hierarchy_departments',
             'user_evaluated.hierarchy_positions.position_type',
-            'user_evaluator'
+            'user_evaluator',
+            'user_evaluator.hierarchy_positions'
         ])
     }
 
