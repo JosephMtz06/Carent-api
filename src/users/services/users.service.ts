@@ -36,6 +36,7 @@ export class UsersService extends ServicesPropierties implements IServices<Users
     ) {
         super('users', [
             "hierarchy_positions",
+            "hierarchy_positions.nivel",
             "hierarchy_departments",
             "address_parishes",
             "address_parishes.address_municipalities",
