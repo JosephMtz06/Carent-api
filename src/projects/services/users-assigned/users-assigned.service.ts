@@ -20,6 +20,8 @@ export class UsersAssignedService extends ServicesPropierties implements IServic
     ) {
         super('Users Assigned', [
             'department_assigned',
+            'department_assigned.department',
+            'department_assigned.project',
             'user',
             'status'
         ])
