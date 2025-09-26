@@ -115,7 +115,6 @@ export class FilterProjectHoursService extends ProjectHoursService implements IH
             const projectHours = await this.loadProRepo.find({
                 relations: this.relationsTable,
                 where: {
-                    "register_date": Between(new Date(start), new Date(end)),
                     "user_assigned": {
                         department_assigned: {
                             project: {
