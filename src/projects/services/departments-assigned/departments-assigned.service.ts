@@ -20,6 +20,7 @@ export class DepartmentsAssignedService extends ServicesPropierties implements I
         super('Departments assigned', [
             'department',
             'project',
+            'project.status',
             'user'
         ])
     }
